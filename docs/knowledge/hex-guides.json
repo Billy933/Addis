@@ -1,0 +1,1004 @@
+{
+  "sourceProject": "Hex MOR dashboard",
+  "sourceCommit": "09042dab6569ac11f0bff72f1e63761e8300315d",
+  "reviewedOn": "2026-11-02",
+  "sourceFiles": {
+    "apps/back-end/dashboard/src/routes/mor/hscodes.route.ts": "5004a6c51c2c18e6e317709d3340542eb9fa2e96b91d6bb23b6f10cdd307bf1b",
+    "apps/back-end/dashboard/src/routes/mor/invoice-payments.route.ts": "17226cfdb7342431a16d0c900fc254f116527ca0963f9388ed2e5d16a7268bac",
+    "apps/back-end/dashboard/src/routes/mor/issue-note-body.ts": "3dd01b80e8ca0bbcaea487bcd35bce565a92fee5e4db13b5b6def2cbfe66c75e",
+    "apps/back-end/dashboard/src/routes/mor/uoms.route.ts": "14f3823b622e5e9fba4bfcaead6f18bb0b50cef2d43eba2d5f29aaab712d311a",
+    "apps/back-end/dashboard/src/routes/mor/withholding.route.ts": "23d41da003cdde02c4f692d53407dd3d2240e784a84ef2b542fa131933d4b024",
+    "apps/back-end/dashboard/src/routes/public/public-documents.route.ts": "179648d61a992a42d4178bf2b703bb7093b60856fb2bf2e4b68cf9c3669f7ef1",
+    "apps/back-end/mor/src/lib/seller.ts": "dcf805a843665507644f299e58015eb9165f8efb6cf8b48d0e14ffb76929ccb7",
+    "apps/back-end/mor/src/middlewares/access-token-middleware.ts": "cd5a1105ae49f095bb03db7f7cad6cba7687833a51f6aeaf5b8863545eb1f823",
+    "apps/back-end/mor/src/routes/index.ts": "b94b6d417c81dd4eeb4026d3c01e3f467c026612d75232b6b039e5818a715c86",
+    "apps/back-end/mor/src/routes/invoices/handler/register-invoice.ts": "547b4864e6be0c789adc68e4b8c4b1ae146ee82189564f0b8c0cc3458d0b23d0",
+    "apps/back-end/mor/src/routes/invoices/invoices.route.ts": "4d648c5050ac4a4f90bb28fd9e1c69194194b9706e8d0b0b2e763dc6c8061c93",
+    "apps/back-end/mor/src/routes/receipts/handler/sales-receipt.ts": "26134a65369d657d22e17917002e41dd7a324f480382c69ca7ba8d8c7b40d13d",
+    "apps/back-end/mor/src/routes/receipts/receipts.route.ts": "682bf7fc03a39857b99607b2ced148d5aa4755c2561e95fa7edcf181e91763c7",
+    "apps/back-end/mor/src/routes/verify/verify.route.ts": "8c42c237f495dc9e0e2e8466ad863a63056f6629ec6819b36be50b3737f8d027",
+    "apps/front-end/dashboard/src/components/tenant-error.tsx": "a6063e794f091075ba562b782fede8ca1bce6827753d30458eeb2675933a5a69",
+    "apps/front-end/dashboard/src/lib/dashboard-nav.ts": "f6fb3a474bccb048a8d66805bcefa2c7f715e246a6ff4c75b7497e6dc2698b63",
+    "apps/front-end/dashboard/src/lib/get-tenant-info.server.ts": "bd8e181663e20ca976acd7fd349ec3b3da84d08f27f649d67968d828043d1d60",
+    "apps/front-end/dashboard/src/lib/tenant-db.ts": "47aac4bc438f9b08f948dbf65025140679968d0a52b096a5fc45ac2bffac931f",
+    "apps/front-end/dashboard/src/routes/_shell/buyers/-components/buyer-form.tsx": "36f299b93279708741678eddaa52fdb060eba49332c409e981174226582c0be3",
+    "apps/front-end/dashboard/src/routes/_shell/inventory/-components/catalog-form.tsx": "4de444a95d1e82e9a0129fcebf98b57c89041b28841382eff39908e9b56ee335",
+    "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx": "437dfded6cb43a33e6703b686931e2fdded3a3d039cfad666c0eeeca17091e0d",
+    "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts": "edd78c730df36cc0d71e428146fe0f2c9e9bb401bad44b423d02e7a46ff002bf",
+    "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-overview-cart.tsx": "6c93b7996cb7e43610d0cfdd6e38b9f783a06826891fee5369db837b8c96a3a2",
+    "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx": "976495399afadae00908a706e7f50d9a35c99aaac7a1534c092cd510b3f61558",
+    "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-pdf.client.tsx": "4a625a788ecdaa2eeb07e609ea12db8f1d629cfd1eeaf61a64a166ec5ff63dca",
+    "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx": "d0c8bd1f55690e7552a6d5de1b46e3061d2a753edf74b5fd70592c576c806157",
+    "apps/front-end/dashboard/src/routes/_shell/invoices/-components/issue-note-dialog.tsx": "1ec24f428e49c55c6dc932bde0a367cac5114a2880c043ea8f9e323f55229f0b",
+    "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx": "17fb6a0dfdf5bb551ee2ca9b89d4612971c273840eac4c83c4acdf9c9e7b338d",
+    "apps/front-end/dashboard/src/routes/_shell/playground/api/-components/use-playground-request.ts": "433c0a2beb833ff254b7ee907c030d6f74eebb1e512e861d206d6f5051a2ea7f",
+    "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts": "b3b8f639cbbce6bb2f72f28da2eb9884803eca86eab8631d7021b7c6abc84e68",
+    "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos.tsx": "2006a9652585411d85f6f096214416288a643bd753c33709c53760f3c719d7e2",
+    "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos-checkout.ts": "ff5ea44c6681c4a4875873d415c752702397b2acfff2d53fac2957a2251eaa2e",
+    "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos.ts": "0f3585880311bf907eab9db6097efaba8ca35ac5ccb6184a05e7605e27af424c",
+    "apps/front-end/dashboard/src/routes/_shell/receipts/-components/receipt-data.ts": "26565ec38759e27cc8ae34066a3fe8cb467dab7cc79cac0658d9fd05400d72f4",
+    "apps/front-end/dashboard/src/routes/_shell/receipts/-components/receipt-export-button.tsx": "5fbe8de4252a5fb17a59aff129b07dfe93dcb3782a35ba5513211916cc0fab16",
+    "apps/front-end/dashboard/src/routes/_shell/receipts/-components/withholding-summary.tsx": "db476af0927dea3b54a5c3ce3e7ec4c2200f98f9c444a4fcdccd610944a917c1",
+    "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx": "dfbc98b2cbdcccefb9bca5e78b7d65f8283b29bd66ad239a9aa0e8310fe9c266",
+    "apps/front-end/dashboard/src/routes/_shell/sellers/-components/credential-form.tsx": "539171d6436951fda06bbb6f7538ba503f08e7b57c4f6559632383eb0679e278",
+    "apps/front-end/dashboard/src/routes/auth/forgot-password/index.tsx": "203ae25d08536ffdbc55169f0fde1b6df78c323a2ece65db1c2b00d435321265",
+    "packages/back-end/src/iam/invite-notify.ts": "d713102c0c932845d8be0ee337799a7c11add6874ac1186a5698c99ac8e4d617",
+    "packages/back-end/src/messaging/senders.ts": "2fff3908884d40eb4cb0cf4cadd64305dfc26ccde825d21ed187be078122e56b",
+    "packages/back-end/src/public-documents.ts": "431e220eee51c18ba02db9979cc72d57826a3b4b0639d2ed51b1c0c768457e5e",
+    "packages/back-end/src/withholding-bill-reference.ts": "d723e29a8b632ce5dfbfb72748c8626fd30cfc12d5c5203af31ad7a19d1b14fb",
+    "packages/common/src/constants/permission.ts": "bd9780dcd997e9f8e42fb18a7e3c99338681a26e964f4c311b6b674992d2feb9",
+    "packages/common/src/invoice-payment.ts": "00389559e4227916b08b86bcc083c390abc73b94e5365203a0b9ca6aad1d676a",
+    "packages/common/src/withholding.ts": "8243e8e07bdb3d4623a736c64f6e42b7e728e930334f58231f9fba7779c7a5d7",
+    "packages/mor-data/src/activity-logs.ts": "c3e12ec59480fbe5a0dd1b17fa1c61869f79922fb799f47b152584fa451e8a37"
+  },
+  "articles": [
+    {
+      "slug": "hex-platform-overview",
+      "locale": "en",
+      "title": "What can I do in Hex?",
+      "category": "getting-started",
+      "summary": "Find the main document, payment and account workflows in the tenant dashboard.",
+      "body": "Hex provides a tenant dashboard for preparing fiscal documents, submitting them to MoR, recording payments and managing the information those documents use. The menu includes POS, Inventory, Sellers, Buyers, Invoices, Receipts, Logs and Users and Access. Receipts contains Payment receipts and Withholding receipts. Playground contains API and POS tools for authorized users.\n\nStart in the dashboard for your organization. The issuing company is selected from Sellers; the customer is selected from Buyers or entered through the Walk-in option. Inventory supplies the product and service catalogue.\n\nInvoice registration, payment collection and notification delivery are different outcomes. A registered invoice can still have an unpaid balance, and a successful registration does not by itself prove an email or SMS was delivered. Open the document's MoR and Payments information to check the relevant outcome.\n\nMenu visibility depends on your permissions. If a feature is missing, ask your tenant administrator to review your role before creating another account.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx",
+        "packages/common/src/constants/permission.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-workspace-and-company",
+      "locale": "en",
+      "title": "Choose the correct workspace and issuing company",
+      "category": "getting-started",
+      "summary": "Keep the tenant workspace, seller and buyer distinct when creating documents.",
+      "body": "Your dashboard workspace identifies the organization or tenant you are signed into. A Seller or Issuing company is the business issuing the document within that workspace. A Buyer is the customer receiving it. These are separate selections.\n\n1. Open the dashboard address provided by your administrator and check the organization name.\n2. In the invoice form or POS, select the intended issuing company.\n3. Check its legal name and TIN before continuing.\n4. Select the intended buyer and confirm the transaction classification.\n\nIf a seller or buyer is missing, first check the workspace and your permissions. Do not use a different company's TIN to work around the selection. Ask an administrator to correct the configuration.\n\nPlatform tenant administration and daily tenant invoicing have different permissions. Access to the dashboard does not automatically grant access to platform-wide tenant management.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "packages/common/src/constants/permission.ts"
+      ]
+    },
+    {
+      "slug": "hex-first-invoice-checklist",
+      "locale": "en",
+      "title": "Before creating your first invoice",
+      "category": "getting-started",
+      "summary": "Prepare company, customer, catalogue and registration information first.",
+      "body": "Before your first invoice, confirm these prerequisites with your administrator:\n\n1. Your user has access to the intended tenant and the invoice or POS feature.\n2. The issuing company appears in Sellers with the correct legal name and TIN.\n3. Authorized staff have configured the company's MoR credentials and system number for the intended environment.\n4. Products or services exist in Inventory with the intended price, nature, unit of measure, tax and HS code where applicable.\n5. The buyer's legal name, TIN or government status are correct. For a Walk-in customer, provide at least a phone number or email address.\n\nUse one supply nature per invoice: goods and services are invoiced separately. Check line quantities, percentage discounts, any order discount and the amount to collect before submitting.\n\nInvoices > Create invoice saves and registers the invoice. It does not collect a payment automatically; record the payment afterward from the invoice's Payments tab.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/inventory/-components/catalog-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/sellers/-components/credential-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts"
+      ]
+    },
+    {
+      "slug": "hex-create-invoice",
+      "locale": "en",
+      "title": "How to create and register an invoice",
+      "category": "invoices",
+      "summary": "Create an invoice from the Invoices form, choose inventory items and register with MoR.",
+      "body": "To create an invoice in Hex:\n\n1. Open Invoices and choose Create invoice.\n2. Select the Issuing company and Buyer. If using Walk-in, enter at least a phone number or email.\n3. Review Invoice date, Sales type and Payment terms.\n4. Choose Add product or service to open the inventory picker. Select the items to include. Selecting an already-added item increases its quantity.\n5. Review Description, Quantity, Unit price, Discount (%) and Tax. Goods and services must be placed on separate invoices.\n6. Enter any Order discount in ETB. Select Apply withholding only when appropriate for the transaction; the existing rules decide the amount.\n7. Review the totals and Amount to collect, then choose Save and register.\n\nThe invoice number is assigned automatically. After submission, inspect the invoice status, MoR response and IRN. If registration failed or is uncertain, review the existing invoice before creating another.\n\nThis form registers the invoice only. After successful registration, use its Payments tab to record money received and generate a payment receipt.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "apps/back-end/dashboard/src/routes/mor/invoice-payments.route.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-cash-credit-advance",
+      "locale": "en",
+      "title": "Cash, credit and advance invoice sales types",
+      "category": "invoices",
+      "summary": "Understand sales type, payment terms and the separate payment receipt workflow.",
+      "body": "The invoice form supports CASH, CREDIT and ADVANCE sales types. Choose the sales arrangement that matches the transaction and enter the agreed Payment terms where needed.\n\nCreating a credit invoice does not mean the customer has paid. Creating a cash or advance invoice through the standalone invoice form also does not automatically generate a payment receipt. The form explicitly registers the invoice only.\n\nAfter registration, open Payments to see Invoice total, any Withholding, Amount to collect, Paid and Remaining. Record the actual money received with Register payment. A partial or advance collection must not exceed the current available balance.\n\nKeep the invoice's sales arrangement distinct from the payment receipt method. The receipt form offers methods such as Cash, Card, Bank transfer and Cheque. Choose the actual collection method and confirm the resulting receipt status.\n\nIf payment terms appear incorrect in a related credit or debit note, inspect the source invoice. The related note inherits its source payment information.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx",
+        "apps/back-end/dashboard/src/routes/mor/issue-note-body.ts"
+      ]
+    },
+    {
+      "slug": "hex-line-and-order-discounts",
+      "locale": "en",
+      "title": "Invoice line discounts and order discounts",
+      "category": "invoices",
+      "summary": "Line discounts use percentages; the separate order discount uses ETB.",
+      "body": "In the invoice line table, Discount is a percentage. Enter a value from 0 to 100. Hex converts that percentage to a line discount using Quantity multiplied by Unit price, then rounds the monetary discount to two decimal places.\n\nFor example, 2 units at ETB 100 with a 10% line discount produce a gross value of ETB 200 and a line discount of ETB 20. The discounted pre-tax value is ETB 180 before any order discount or tax calculation.\n\nOrder discount (ETB) is a separate monetary field for the whole invoice. Hex distributes it across the lines in proportion to their values after line discounts. The form prevents an order discount greater than the available subtotal.\n\nAlways review the recalculated totals and Amount to collect after changing discounts. Excise has its own calculation base in the current software; do not assume every displayed tax falls by the same percentage when a discount changes.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos.ts"
+      ]
+    },
+    {
+      "slug": "hex-inventory-picker",
+      "locale": "en",
+      "title": "Add products or services to invoice lines",
+      "category": "invoices",
+      "summary": "Use the product picker and understand repeated selection and quantities.",
+      "body": "Open Add product or service in the invoice form to choose from Inventory. Review the selected item's name, price, nature, unit and tax information before adding it.\n\nSelecting a product that is already on the invoice increases the existing line quantity by one. It does not create another independent line for the same catalogue item. You can then edit the invoice line Quantity, Unit price or percentage discount as needed.\n\nThe picker and form prevent mixing goods and services. If the invoice already contains goods, select other goods or create a separate service invoice.\n\nIf the product has the wrong tax or HS code, review its Inventory configuration with an authorized user. Changing a catalogue entry should not be treated as proof that an already registered document has changed; inspect the actual document and use the appropriate correction workflow.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts",
+        "apps/front-end/dashboard/src/routes/_shell/inventory/-components/catalog-form.tsx"
+      ]
+    },
+    {
+      "slug": "hex-separate-goods-services",
+      "locale": "en",
+      "title": "Why goods and services must be invoiced separately",
+      "category": "invoices",
+      "summary": "Resolve the goods-and-services validation message before registering.",
+      "body": "The invoice form requires all lines to have the same Nature of supplies: goods or service. It checks the nature of an added inventory item against the lines already in the invoice and displays Goods and services must be invoiced separately when they differ.\n\n1. Check the Nature configured for each selected item in Inventory.\n2. Correct an incorrectly classified catalogue item through the authorized inventory workflow.\n3. If the transaction genuinely contains both goods and services, create separate invoices for the two groups.\n4. Review each invoice's buyer, totals and withholding calculation before registration.\n\nDo not change a product's nature merely to bypass validation. The goods or service classification is also used when the current software selects withholding thresholds.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/inventory/-components/catalog-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos.ts"
+      ]
+    },
+    {
+      "slug": "hex-registration-status-irn",
+      "locale": "en",
+      "title": "Invoice status, IRN, document number and QR",
+      "category": "invoices",
+      "summary": "Distinguish an application reference from successful MoR registration.",
+      "body": "An invoice can exist in Hex before MoR accepts its registration. Draft creation and registration are separate steps. An application invoice number alone is not proof of authority acceptance.\n\nOpen the invoice's MoR tab. Inspect its registration result, response message, IRN and signed QR where available. The application document number, authority document number and IRN are different identifiers; quote the identifier requested by your finance team or support.\n\nREGISTERED is the application status used for a registered invoice. DRAFT, FAILED and PENDING indicate that you should inspect the current result before proceeding. A pending or unclear result must be investigated before another submission.\n\nA signed QR can be downloaded or copied when provided. Registration success does not mean a payment receipt has been registered or that an SMS or email reached the customer. Check those outcomes separately.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx",
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx"
+      ]
+    },
+    {
+      "slug": "hex-registration-failed-or-pending",
+      "locale": "en",
+      "title": "What to do when invoice registration fails or is pending",
+      "category": "troubleshooting",
+      "summary": "Inspect the existing document and exact response before retrying.",
+      "body": "If invoice registration fails, open the existing invoice and its MoR tab. Record the displayed status and exact validation message. A draft may already exist even though registration failed.\n\nFor a clear validation rejection, check the identified buyer, seller, item or total field with an authorized user. Examples include invalid buyer details, a tax total mismatch or a related-document mismatch. Correct the underlying information before another attempt.\n\nFor a timeout, gateway error or uncertain result, do not immediately create a replacement invoice. Check whether the existing document already has an IRN or another accepted result. Use Verify when an IRN is present and request support review when the outcome remains unclear.\n\nRegister is available for eligible DRAFT, FAILED and PENDING application states, but its presence is not evidence that retrying is safe. Include the invoice reference, attempted action, time and sanitized response when asking for help.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx",
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts",
+        "packages/mor-data/src/activity-logs.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-buyer-transaction-types",
+      "locale": "en",
+      "title": "How Hex identifies B2B, B2C and B2G buyers",
+      "category": "invoices",
+      "summary": "The government flag and TIN determine the buyer classification used by the forms.",
+      "body": "In the current Hex invoice and POS buyer selection, classification follows these rules:\n\n- Government buyer enabled: B2G.\n- Government buyer disabled and a non-blank TIN: B2B.\n- Government buyer disabled and no TIN: B2C.\n- Walk-in selection: B2C.\n\nReview the buyer's legal name, Government buyer (B2G) switch and TIN in Buyers. There is not a separate B2B/B2C dropdown in that buyer form; the existing fields determine the classification.\n\nSelecting a buyer with a TIN does not by itself prove that its name or TIN is accepted by MoR. Registration can still reject incorrect buyer information. Government classification also affects the software's withholding calculation when withholding is enabled.\n\nIf a supplier is absent from the withholding receipt picker, check that it is an active non-government buyer with a TIN; that picker intentionally uses a narrower list.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "apps/front-end/dashboard/src/routes/_shell/buyers/-components/buyer-form.tsx",
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-manage-buyers",
+      "locale": "en",
+      "title": "Create and update a buyer",
+      "category": "getting-started",
+      "summary": "Maintain the customer information used when preparing documents.",
+      "body": "Open Buyers with a role that permits buyer management. Create a New Buyer or open an existing buyer to update its details.\n\nEnter the legal name and review the TIN, Sub TIN, VAT number, contact email and phone. Where required for the transaction, provide ID type and number, country, region, zone, wereda, kebele, city and house number. Use the Government buyer (B2G) switch only for the appropriate buyer type and keep the Active setting correct.\n\nThe TIN and government flag determine the B2B/B2C/B2G classification used by the invoice form. Contact details support document notifications; they are not a reason to select a different legal customer.\n\nAfter updating a buyer, reselect it when preparing a new document and check the displayed name and transaction type. A buyer update is not a substitute for the authorized correction of an already registered invoice.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/buyers/-components/buyer-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts"
+      ]
+    },
+    {
+      "slug": "hex-walk-in-customer",
+      "locale": "en",
+      "title": "Invoice a Walk-in Customer without selecting another buyer",
+      "category": "invoices",
+      "summary": "Walk-in remains B2C; phone and email are notification contacts.",
+      "body": "Choose Walk-in (B2C) when the sale is intended for a walk-in customer. Enter at least a phone number or email address before submitting through the current invoice or POS form.\n\nThe Walk-in customer payload uses the legal name Walk-in Customer and defaults the ID type to KID. The contact information is used for notifications. It must not cause the Walk-in sale to be replaced by a saved company that happens to share the same phone number or email.\n\nIf the sale is actually for a registered business or government customer, select that saved buyer explicitly instead of leaving Walk-in selected.\n\nBefore registration, verify that the selected customer and transaction type match the intended sale. If an existing or registered document displays an unexpected company, stop and ask support to inspect that document rather than submitting a duplicate.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos.tsx"
+      ]
+    },
+    {
+      "slug": "hex-issuing-company-setup",
+      "locale": "en",
+      "title": "Check the issuing company before registering documents",
+      "category": "getting-started",
+      "summary": "Use the correct seller identity and its own MoR configuration.",
+      "body": "The issuing company is selected from Sellers. Confirm its legal name and TIN before creating an invoice or a supplier withholding receipt. Do not use a customer's TIN as the seller identity.\n\nAn authorized administrator must also ensure the seller has the appropriate MoR credential configuration, including system information and the credentials issued for the intended environment. A seller being visible in a list does not prove its external registration configuration works.\n\nIf an issuing company is missing, check the tenant workspace and your permissions. If registration reports a certificate, signature or authentication error, ask the credential administrator to review that company's configuration.\n\nAvoid sharing certificates, private keys, API keys or passwords in support tickets. Provide the company identifier, environment and sanitized error instead.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/sellers/-components/credential-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx"
+      ]
+    },
+    {
+      "slug": "hex-mor-credentials",
+      "locale": "en",
+      "title": "MoR credential and connection errors",
+      "category": "troubleshooting",
+      "summary": "Know what an authorized administrator should check for the issuing company.",
+      "body": "Seller credential configuration includes client details, an API key, certificate, private key, system number and system type. The credential screen provides connection-testing controls for authorized users.\n\nIf registration fails with certificate, signature, authentication or connection errors:\n\n1. Confirm the selected issuing company is correct.\n2. Ask its authorized credential administrator to review the configured environment and seller/system identity.\n3. Have the administrator use the available connection test and inspect the sanitized error.\n4. After configuration is corrected, review the existing document's outcome before submitting it again.\n\nA successful connection test is not the same as registering an invoice successfully. Validation of the actual document still happens during registration. Never send the private key, full certificate, password or API key through a client support request.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/sellers/-components/credential-form.tsx",
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-inventory-items",
+      "locale": "en",
+      "title": "Create a product or service in Inventory",
+      "category": "getting-started",
+      "summary": "Configure the item fields used by POS and invoice selection.",
+      "body": "Authorized inventory users can create or edit catalogue entries in Inventory. Review Item code, Name, Unit price and Description. Optional visual details include image and color information.\n\nSet Nature to Goods or Service, choose the Unit of measure, assign the appropriate HS code where applicable, and select the item's Taxes. Keep the Active setting correct.\n\nThe invoice and POS pickers use catalogue information to prepare lines. A wrong tax, nature or unit in the catalogue can therefore affect the next document you create. Review catalogue changes with the responsible finance or inventory user before registering a transaction.\n\nGoods and services cannot be combined in the same invoice form. If an item cannot be added to an existing invoice, check its Nature against the lines already selected.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/inventory/-components/catalog-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts"
+      ]
+    },
+    {
+      "slug": "hex-vat-tax-codes",
+      "locale": "en",
+      "title": "VAT15, VAT0 and VATEX in invoice lines",
+      "category": "invoices",
+      "summary": "Understand the current supported VAT labels and check item configuration.",
+      "body": "Hex invoice and POS line calculations distinguish VAT15, VAT0 and VATEX. VAT15 calculates VAT at 15% in the current software; VAT0 and VATEX calculate zero VAT. Zero-rated and exempt labels remain different classifications even when their VAT amounts are both zero.\n\nThe selected inventory item supplies its tax information. Review the catalogue's Taxes and the tax code shown on the invoice line before registration. Ask the responsible finance user to confirm the correct category; a zero amount alone does not identify which code to choose.\n\nExcise, when present, is a separate amount and can affect the VAT calculation base in the current implementation. Inspect the invoice's subtotal, excise and VAT figures rather than inferring VAT from only the final total.\n\nThese details describe Hex's calculation behavior. They do not determine the legally correct treatment for your product or transaction; use the tax configuration approved by your finance team.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos.ts",
+        "apps/front-end/dashboard/src/routes/_shell/inventory/-components/catalog-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts"
+      ]
+    },
+    {
+      "slug": "hex-excise-tax-calculation",
+      "locale": "en",
+      "title": "How Hex calculates excise and VAT totals",
+      "category": "invoices",
+      "summary": "Explain the current gross, discounted base, excise and VAT display.",
+      "body": "In the current invoice and POS calculations, gross value is Quantity multiplied by Unit price. PreTaxValue is gross value minus the line's monetary discount. Excise is calculated on gross value before the discount, using the item's excise rate.\n\nVAT is calculated on the discounted pre-tax value plus excise. When excise is present, the outgoing line TaxAmount includes both VAT and excise. The total line amount is discounted pre-tax value plus TaxAmount. This combined TaxAmount is not the VAT-only figure.\n\nExample of the current calculation, without discounts: gross ETB 1,000, excise 12% = ETB 120, VAT15 on ETB 1,120 = ETB 168, combined tax = ETB 288, line total = ETB 1,288.\n\nReview the separate VAT and Excise figures in the form. A tax-validation error should be investigated using the line's configured tax and actual totals. This describes software behavior, not a tax-law determination; ask your finance team to approve the intended setup.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts"
+      ]
+    },
+    {
+      "slug": "hex-sales-withholding",
+      "locale": "en",
+      "title": "Apply withholding on a sales invoice",
+      "category": "payments",
+      "summary": "Explain the checkbox, B2B thresholds and amount to collect in the current software.",
+      "body": "Apply withholding enables the existing invoice/POS withholding calculation; it does not guarantee a non-zero amount for every buyer or subtotal.\n\nFor B2B, the current software calculates transaction withholding at 3% of the discounted pre-tax subtotal only when goods exceed ETB 20,000 or services exceed ETB 10,000. The test is strictly greater than the threshold. At or below the threshold the calculated transaction withholding is zero. B2C calculates zero withholding.\n\nWhen the checkbox is off, the invoice/POS calculation returns zero withholding. The checkbox also participates in the separate government-buyer calculation.\n\nWithholding reduces the amount of cash to collect; it does not mean that a payment receipt has already been registered. Check Amount to collect and then record the actual payment from Payments.\n\nThese are the current Hex calculation rules. Ask your finance team to confirm the appropriate tax treatment. A supplier withholding receipt for an invoice received from another company is a separate workflow.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts",
+        "packages/common/src/invoice-payment.ts",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx"
+      ]
+    },
+    {
+      "slug": "hex-government-withholding",
+      "locale": "en",
+      "title": "Withholding for a government buyer (B2G)",
+      "category": "payments",
+      "summary": "Understand how the government flag changes the current invoice calculation.",
+      "body": "A buyer with Government buyer (B2G) enabled is treated as B2G by the invoice and POS buyer selection. Confirm that flag in Buyers before preparing the document.\n\nWhen Apply withholding is enabled, the current calculation uses income withholding at 3% of the pre-tax subtotal when the relevant goods or service threshold is exceeded, plus a VAT withholding amount equal to 50% of the VAT-only figure. Transaction withholding is zero in this B2G branch.\n\nThe government VAT withholding calculation uses VAT, not combined VAT-plus-excise TaxAmount. Review the displayed Withholding, VAT withholding and Amount to collect before submission. Disabling Apply withholding returns zero in the current form calculation.\n\nThis government sales-invoice behavior is separate from the supplier withholding receipt form, whose supplier picker excludes government buyers. These rules describe current software behavior and require the finance team's approved configuration.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos.ts",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "packages/common/src/invoice-payment.ts",
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-invoice-payments",
+      "locale": "en",
+      "title": "Register a payment for an invoice",
+      "category": "payments",
+      "summary": "Record money received and create a payment receipt after invoice registration.",
+      "body": "After the invoice has been registered successfully, open it and select Payments. Review Invoice total, any Withholding, Amount to collect, Paid and Remaining.\n\n1. Choose Register payment when available.\n2. Select the actual payment method.\n3. Enter the amount received, using at most two decimal places.\n4. Check that it does not exceed the available amount to collect.\n5. Submit Register payment and inspect the resulting payment receipt status.\n\nSuccessful receipts contribute to Paid. A pending receipt can reserve an amount while confirmation is unresolved. If a payment is pending, check that receipt before registering another.\n\nCreating or registering an invoice through the standalone invoice form does not perform these collection steps. For supplier withholding on an invoice received from another company, use Receipts > Withholding receipts instead.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx",
+        "packages/common/src/invoice-payment.ts",
+        "apps/back-end/dashboard/src/routes/mor/invoice-payments.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-register-payment-disabled",
+      "locale": "en",
+      "title": "Why Register payment is disabled or missing",
+      "category": "payments",
+      "summary": "Check invoice eligibility, remaining balance and pending receipts.",
+      "body": "Register payment is available only for an eligible original invoice. The current eligibility check requires application status REGISTERED, document type INV, an IRN and a positive available balance.\n\nCredit notes and debit notes do not qualify as original INV documents for this collection action. A cancelled, draft, failed or unregistered invoice also does not satisfy the registration condition.\n\nIn the payment dialog, submission is additionally blocked while the balance is refreshing, another submission is running, a payment is pending confirmation or the entered amount is invalid. A fully collected invoice has no remaining balance to pay.\n\nOpen Payments and check Remaining and any pending-confirmation message. Open MoR to check registration and IRN. Refresh the document after an earlier payment completes. If the button still disagrees with the displayed data, send the invoice reference and a sanitized screenshot to support rather than trying to force another receipt.",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/dashboard/src/routes/mor/invoice-payments.route.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-partial-payment-and-overpayment",
+      "locale": "en",
+      "title": "Partial payments and the maximum payment amount",
+      "category": "payments",
+      "summary": "Understand available balance and why an overpayment is rejected.",
+      "body": "Hex allows an eligible invoice to be collected through payments up to its available balance. Enter a positive amount with at most two decimal places. A partial payment is an amount below the available total; the balance remains outstanding afterward.\n\nAmount to collect is based on the invoice total minus withholding credit. Paid is subtracted to find Outstanding. Pending unconfirmed amounts are then subtracted to find Available. The form uses the current available amount as its cap.\n\nFor example, if Amount to collect is ETB 1,000 and confirmed payments total ETB 400 with no pending amount, the maximum next payment is ETB 600. Entering ETB 700 is rejected. A later pending payment can further reduce what is available.\n\nDo not increase the payment to the gross invoice total when withholding has reduced the amount to collect. If the expected remaining amount differs, review the recorded receipts and withholding values before submitting.",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/invoice-payment.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx"
+      ]
+    },
+    {
+      "slug": "hex-pending-payment",
+      "locale": "en",
+      "title": "A payment is pending confirmation",
+      "category": "payments",
+      "summary": "Avoid duplicate collection when a receipt outcome is uncertain.",
+      "body": "A pending payment receipt means its outcome has not been confirmed. Hex separates pending amounts from confirmed Paid amounts and reduces the amount available for another collection.\n\nThe payment screen may display an amount pending confirmation and ask you to check the existing receipt. The Register payment dialog blocks another payment while a pending amount exists.\n\n1. Open the listed payment receipt.\n2. Inspect its status, MoR information and RRN where available.\n3. Review logs or ask support to reconcile an unclear response.\n4. Refresh the invoice balance after the result has been confirmed.\n\nDo not create a second receipt simply because the browser timed out or a gateway response failed. The authority might have accepted the original request even when the response did not reach your browser. Supply the existing invoice and receipt references when requesting help.",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/invoice-payment.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx",
+        "apps/back-end/mor/src/routes/receipts/handler/sales-receipt.ts"
+      ]
+    },
+    {
+      "slug": "hex-payment-receipt-status",
+      "locale": "en",
+      "title": "Payment receipt status, RRN and linked invoices",
+      "category": "payments",
+      "summary": "Inspect the payment document separately from the invoice.",
+      "body": "Open Receipts > Payment receipts and select the receipt. Review its receipt number, amount, payment method, date and status. The linked-invoice information identifies which invoice the payment relates to; the MoR section shows its registration information where available.\n\nAn RRN identifies the registered receipt outcome. A successful or accepted receipt can be eligible for fiscal export, while a pending or failed receipt needs investigation.\n\nInvoice registration and receipt registration are separate. An invoice's IRN does not prove a payment receipt was accepted, and a receipt number assigned by the application is not itself an RRN.\n\nIf the invoice balance looks incorrect, compare the linked receipts, confirmed amounts and pending amounts. Do not edit the displayed payment total merely to hide an unresolved receipt. Ask support to review the existing references.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts",
+        "apps/back-end/mor/src/routes/receipts/receipts.route.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/-components/receipt-data.ts"
+      ]
+    },
+    {
+      "slug": "hex-supplier-withholding-receipt",
+      "locale": "en",
+      "title": "Create a supplier withholding receipt",
+      "category": "payments",
+      "summary": "Register withholding for a supplier invoice received from another company.",
+      "body": "A supplier withholding receipt is for withholding on an invoice your issuing company received from another company. It is separate from registering a customer's payment for your own sales invoice.\n\n1. Open Receipts > Withholding receipts and choose Register withholding receipt.\n2. Select your Issuing company.\n3. Select the Supplier from the eligible Buyers list. It must be active, non-government and have a TIN. The supplier must differ from the issuing company.\n4. Enter the supplier invoice IRN, select the Receipt date and enter the Subtotal excluding VAT.\n5. Review the automatically calculated 3% withholding and the bill-reference preview.\n6. Choose Review and register, check the details and confirm registration.\n\nThe final bill reference is assigned when registered. If submission creates a receipt but reports a failure or uncertain result, inspect that existing receipt before starting again. The dashboard supplier-withholding flow does not add government VAT withholding.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx",
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts",
+        "packages/common/src/withholding.ts"
+      ]
+    },
+    {
+      "slug": "hex-withholding-supplier-missing",
+      "locale": "en",
+      "title": "Why a supplier is missing from Withholding receipts",
+      "category": "payments",
+      "summary": "The supplier picker uses active non-government B2B records from Buyers.",
+      "body": "The withholding Supplier field searches eligible records from Buyers, not Sellers. A record must be active, have a non-blank TIN and have Government buyer disabled. In the current buyer classification, that is a non-government B2B buyer.\n\n1. Open Buyers and find the supplier's legal name.\n2. Review its TIN and confirm Active is enabled.\n3. Check Government buyer (B2G). Government buyers are intentionally excluded from this supplier receipt workflow.\n4. Return to the withholding form and search again.\n\nThe issuing company and supplier must be different. Do not select your own company as the supplier or invent a TIN merely to make a record appear. If the real supplier does not qualify for this form, ask your finance administrator which workflow applies.",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/buyers/-components/buyer-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts"
+      ]
+    },
+    {
+      "slug": "hex-withholding-bill-reference",
+      "locale": "en",
+      "title": "Withholding bill reference and document number",
+      "category": "payments",
+      "summary": "Understand BILL/year/sequence and the difference from a supplier IRN.",
+      "body": "The supplier withholding form previews a bill reference after an issuing company and receipt date are selected. The final reference is assigned during registration and follows BILL/year/sequence, with a sequence padded to at least four digits. An illustrative reference is BILL/2026/0001.\n\nThe sequence is scoped to the issuing company and tenant for the selected year. It is not the supplier's invoice number or IRN. Do not manually reuse another company's reference.\n\nThe withholding printout uses the bill reference as its document number. The underlying receipt can also have an application receipt number and, after acceptance, an authority receipt reference. Keep these identifiers distinct when communicating with support.\n\nA preview is not a guaranteed reservation of that exact number. The final value is shown on the registered receipt. If registration is uncertain, check the receipt already created before requesting another reference.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx",
+        "packages/back-end/src/withholding-bill-reference.ts",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/-components/withholding-summary.tsx"
+      ]
+    },
+    {
+      "slug": "hex-supplier-withholding-amount",
+      "locale": "en",
+      "title": "How supplier withholding amount is calculated",
+      "category": "payments",
+      "summary": "The supplier receipt form applies 3% to the entered subtotal.",
+      "body": "In the dashboard supplier withholding receipt form, enter the supplier invoice subtotal excluding VAT. The withholding amount is calculated as Subtotal multiplied by 3%, rounded to two decimal places.\n\nFor an entered subtotal of ETB 100,000, the withholding amount to register is ETB 3,000. This example explains the current form calculation; confirm the actual supplier invoice and approved treatment with your finance team.\n\nThis supplier receipt flow does not use the sales POS thresholds to decide whether to calculate the 3% amount. It also does not calculate government VAT withholding for this non-government supplier selection.\n\nRelated invoice-total calculations can include VAT in internal summaries, but VAT is not an additional amount withheld by this form. Review the withholding amount itself before choosing Review and register. Do not enter a VAT-inclusive invoice total in the Subtotal field.",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/withholding.ts",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx",
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-credit-note",
+      "locale": "en",
+      "title": "Create a credit note from a registered invoice",
+      "category": "invoices",
+      "summary": "Select source lines, enter the reason and inspect the resulting note.",
+      "body": "Open the registered original invoice and its MoR tab. Credit note is available for a registered INV document with an IRN.\n\n1. Choose Credit note.\n2. Enter a meaningful reason.\n3. Select the source invoice lines to include.\n4. Review the quantity and unit price for each selected line. A credit quantity must be positive and cannot exceed that source line's original quantity in the current form.\n5. Submit the note and inspect the resulting document's status and MoR response.\n\nThe note keeps a reference to the original invoice IRN and inherits its payment mode and payment terms. It is a separate CRE document; do not assume the original invoice or payment receipt was deleted or automatically refunded.\n\nFor a returned item or price adjustment, ask your finance team to choose the appropriate note and selected quantities. A related-document error should be investigated against the original registered invoice.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/issue-note-dialog.tsx",
+        "apps/back-end/dashboard/src/routes/mor/issue-note-body.ts"
+      ]
+    },
+    {
+      "slug": "hex-debit-note",
+      "locale": "en",
+      "title": "Create a debit note from a registered invoice",
+      "category": "invoices",
+      "summary": "Issue a related DEB document using selected original invoice lines.",
+      "body": "Open the registered original invoice and its MoR tab. Debit note is available for a registered INV document with an IRN.\n\nChoose Debit note, enter the reason and select at least one original line. Review quantities and unit prices before submitting. Quantities must be positive and prices cannot be negative. In the current form, a debit quantity can exceed the original quantity, unlike the credit-note quantity cap.\n\nThe resulting DEB document references the original invoice IRN. Hex builds it from selected source lines and carries the source payment mode, payment terms and transaction information.\n\nInspect the note's status and registration response after submitting. Creating a note does not establish that a payment has been collected or a refund has occurred. Keep the original invoice, note and any payment receipts as separate document references for your finance review.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/issue-note-dialog.tsx",
+        "apps/back-end/dashboard/src/routes/mor/issue-note-body.ts"
+      ]
+    },
+    {
+      "slug": "hex-related-document-mismatch",
+      "locale": "en",
+      "title": "Related Document is not correct or payment term does not match",
+      "category": "troubleshooting",
+      "summary": "Investigate related-document errors when registering a credit or debit note.",
+      "body": "A related-document error during credit or debit note registration concerns how the note relates to its source invoice. A payment-term mismatch means the related document and the original registered invoice do not agree on that information.\n\nCreate the note from the correct registered original invoice. Confirm the source has an IRN and review its sales/payment arrangement and Payment terms. The current note builder carries those values from the source rather than asking you to enter unrelated new terms.\n\nDo not replace the source IRN with a different invoice or create a duplicate invoice to bypass the error. If the source was created on an older build or its saved values differ from its authority-accepted values, ask support to inspect the original and note together.\n\nProvide both document references, the exact sanitized MoR error and the time of the attempt. Never include tokens, signatures or private keys in the report.",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/dashboard/src/routes/mor/issue-note-body.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/issue-note-dialog.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx"
+      ]
+    },
+    {
+      "slug": "hex-cancel-invoice",
+      "locale": "en",
+      "title": "Cancel a registered invoice",
+      "category": "invoices",
+      "summary": "Choose a cancellation reason and confirm the final MoR result.",
+      "body": "For an eligible registered invoice, open MoR and choose Cancel. Review that you are cancelling the intended document.\n\nSelect the reason: Duplicate Invoice, Incorrect Data Entry, Order Cancelled, Goods Returned, Pricing Error or Other. Other requires a remark. Confirm the action and inspect the final response and status.\n\nThe current UI enables cancellation for application status REGISTERED. That does not guarantee MoR will accept every cancellation; the authority can reject a request based on its own state or rules.\n\nCancellation is not the same as deleting an application record, issuing a credit note, registering a refund or removing an already accepted receipt. Have your finance team review the linked payments and the appropriate corrective documents.\n\nIf the request times out or the document may already be cancelled, inspect its existing status before another cancellation attempt. Keep the error and original reference for support.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx",
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-verify-invoice",
+      "locale": "en",
+      "title": "Verify an invoice using its IRN",
+      "category": "invoices",
+      "summary": "Use the available verification action after an IRN exists.",
+      "body": "The invoice MoR section provides Verify when an IRN is present. Open the correct invoice, check its IRN and choose Verify to request the supported authority check.\n\nVerification is different from draft creation, registration and payment collection. It does not create another invoice or another payment receipt. A document without an IRN cannot use this invoice verification action.\n\nIf a registration result is uncertain but an IRN is available, inspect and verify the existing document before attempting another registration. If there is no IRN or the verification call fails, provide the document reference, time and sanitized response to support.\n\nThe signed QR displayed on a successfully registered document is also useful when inspecting its authority information. Do not treat the presence of an application invoice number alone as a successful verification result.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx",
+        "apps/back-end/mor/src/routes/verify/verify.route.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-invoice-print-export",
+      "locale": "en",
+      "title": "Export or print an invoice, credit note or debit note",
+      "category": "invoices",
+      "summary": "Use the document Export / Print action and inspect the generated PDF.",
+      "body": "Open the document and choose Export / Print. Review the PDF before printing or sharing it. The document includes its title and number, issuing company, date, seller and buyer details, line items and totals, with available registration information such as IRN and QR.\n\nCredit and debit notes have their own document titles, and cancelled documents carry their cancellation presentation. Check the actual document type and status rather than assuming every export is a cash sales invoice.\n\nA fiscal invoice download is available only when its accepted registration state meets the document checks. If an export is unavailable, inspect registration and IRN first.\n\nIf the browser blocks the new tab or popup, check whether the PDF was downloaded instead. If an export fails, record the document reference and error; do not create another fiscal document to obtain a printout.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-pdf.client.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-overview-cart.tsx",
+        "packages/back-end/src/public-documents.ts"
+      ]
+    },
+    {
+      "slug": "hex-receipt-print-export",
+      "locale": "en",
+      "title": "Export or print payment and withholding receipts",
+      "category": "payments",
+      "summary": "Open an accepted receipt and use its Export / Print action.",
+      "body": "Open Receipts, choose Payment receipts or Withholding receipts, and select the intended receipt. Use Export / Print to prepare the PDF.\n\nThe receipt export is available after MoR accepts the receipt, as established by the receipt's accepted status or RRN. A pending or failed receipt may not yet have an exportable fiscal result.\n\nCheck the document number, issuing company, customer or supplier, receipt information, amounts and available QR before printing. A withholding receipt uses its withholding layout, including subtotal, withholding amount, amount in words and payment mode.\n\nWhen a popup is blocked, the receipt export can download the PDF instead. If export reports an error, inspect the existing receipt and its acceptance outcome. Re-registering a receipt simply to obtain a PDF risks creating another payment or withholding document.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/receipts/-components/receipt-export-button.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/-components/withholding-summary.tsx",
+        "packages/back-end/src/public-documents.ts"
+      ]
+    },
+    {
+      "slug": "hex-email-sms-document-links",
+      "locale": "en",
+      "title": "Invoice and receipt links sent by email or SMS",
+      "category": "invoices",
+      "summary": "Understand public document links and protect their access tokens.",
+      "body": "Hex can send document notifications using the configured contact information and messaging providers. An accepted document can include a public link that lets the recipient view or download that document without signing into the dashboard.\n\nThe public URL includes a document-specific access token and the appropriate tenant dashboard address. Keep the complete URL when opening it, including its token query parameter. Treat it as a private sharing link: anyone receiving it may be able to access that document.\n\nNotification delivery is separate from fiscal registration. A document may be accepted even if email or SMS is missing, invalid or undelivered. Check the intended contact details and ask support to inspect delivery information instead of registering the document again.\n\nIf the link has a local-only address or the wrong deployment host, ask an administrator to review that environment's public dashboard-link configuration. Do not edit a token or switch the URL to another tenant by guessing.",
+      "videoUrl": "",
+      "sources": [
+        "packages/back-end/src/public-documents.ts",
+        "apps/back-end/mor/src/routes/invoices/handler/register-invoice.ts",
+        "apps/back-end/mor/src/routes/receipts/handler/sales-receipt.ts"
+      ]
+    },
+    {
+      "slug": "hex-public-download-errors",
+      "locale": "en",
+      "title": "A public invoice or receipt download link does not work",
+      "category": "troubleshooting",
+      "summary": "Check the full URL, tenant, token and acceptance state.",
+      "body": "Open the original complete document URL from the email or SMS. The document-specific token is required; copying only the path or removing the query string can make the link unusable.\n\nCheck that the address points to the intended deployed dashboard and tenant. A link using a local development address is not a publicly reachable client download. Ask an administrator to correct the public-link configuration for that environment.\n\nPublic fiscal downloads also check that the document is in an eligible accepted state. A draft, pending or failed registration can be different from an accepted printable document. Have support inspect the existing invoice or receipt status if necessary.\n\nIf you receive an internal server error, a missing-document message or an authorization failure, report the action, document reference, time and a redacted URL without its token. Do not post the complete private download link in a public support message.",
+      "videoUrl": "",
+      "sources": [
+        "packages/back-end/src/public-documents.ts",
+        "apps/back-end/dashboard/src/routes/public/public-documents.route.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-roles-and-permissions",
+      "locale": "en",
+      "title": "Roles, permissions and missing menu items",
+      "category": "account",
+      "summary": "Understand Owner, Admin, Accountant, Cashier, Store Keeper and Developer access.",
+      "body": "Hex shows tenant menu items according to permissions. Signing in successfully does not automatically grant access to every feature.\n\nThe built-in role descriptions include Owner for tenant-wide ownership access, Admin for tenant business operations and users, Cashier for POS, Accountant for invoices/buyers/receipts including notes and withholding, Store Keeper for Inventory, and Developer for Playground and activity logs. Platform administration is separate from ordinary tenant roles.\n\nIf a menu or action is missing or forbidden, ask your tenant administrator to check your assigned roles in the correct workspace. Explain which feature you need and the task you perform. Do not request another person's password or use their API token as a workaround.\n\nRoles and permissions can vary with the configured environment. Use the access actually assigned to your account as the source of truth. An authenticated user's role does not grant access to another tenant's documents.",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/constants/permission.ts",
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-team-access",
+      "locale": "en",
+      "title": "Give a team member access to the correct Hex features",
+      "category": "account",
+      "summary": "Use tenant user administration and assign roles for the intended work.",
+      "body": "An authorized tenant administrator manages team access through Users and Access > Users. Use the supported invitation or user-management action in that workspace and provide the intended team member's own contact information.\n\nAssign roles according to work: Accountant for invoice, buyer and receipt tasks; Cashier for POS; Store Keeper for Inventory; Developer for Playground and activity-log tasks. Admin and Owner have broader responsibilities and should be assigned by the responsible tenant administrator.\n\nThe invited user should complete the provided email verification and password setup flow. If the invitation is not received, check the intended address and ask the administrator or support to inspect delivery before creating duplicate accounts.\n\nIf the member can sign in but cannot see the expected feature, review roles in the intended tenant. Never share another person's password, session cookie or private access token to resolve an invitation problem.",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/constants/permission.ts",
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts",
+        "packages/back-end/src/iam/invite-notify.ts"
+      ]
+    },
+    {
+      "slug": "hex-password-and-sign-in",
+      "locale": "en",
+      "title": "Sign-in and forgotten-password help",
+      "category": "account",
+      "summary": "Use the correct workspace and the supported recovery flow.",
+      "body": "Start from the dashboard address supplied for your organization and use your own account. If your account is not authorized for that workspace, ask its administrator to check the account and assigned roles.\n\nUse Forgot password on the sign-in flow when you need password recovery. Follow the verification and reset steps sent through the configured channel. Check the intended contact address and spam folder if recovery mail is expected but missing.\n\nA recovery or invitation message not arriving can be a delivery problem; repeatedly creating new accounts does not resolve it. Provide support with the affected workspace, action and time, without your password or verification code.\n\nIf the browser reports an API connection failure rather than a rejected password, the service may be unavailable. Report the exact sanitized error and affected page so support can distinguish connectivity from account authorization.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/auth/forgot-password/index.tsx",
+        "packages/back-end/src/messaging/senders.ts",
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-invoice-receipt-logs",
+      "locale": "en",
+      "title": "Read invoice and receipt activity logs",
+      "category": "troubleshooting",
+      "summary": "Use actor, seller, action and MoR details to investigate a document.",
+      "body": "Authorized users can open Logs > Invoices or Logs > Receipts. Use the document reference or available filters to find relevant events, then open a row for details.\n\nActor identifies the user or caller associated with the action. Seller identifies the issuing company associated with the document. They answer different questions and do not have to be the same name.\n\nDraft creation, a registration attempt and a registered outcome are separate activities, so multiple events for one document do not by themselves prove duplicate fiscal invoices or payments. Inspect the action, reference, timestamp and MoR request/response information together.\n\nIf a summary row and its details appear inconsistent, compare the latest authority result and the specific action being displayed. Report the reference and sanitized error rather than deleting history. Logs may contain sensitive document information; share only what the support investigation needs.",
+      "videoUrl": "",
+      "sources": [
+        "packages/mor-data/src/activity-logs.ts",
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts"
+      ]
+    },
+    {
+      "slug": "hex-odoo-api-integration",
+      "locale": "en",
+      "title": "Integrate Odoo or another application with Hex invoicing",
+      "category": "integrations",
+      "summary": "Use the draft, register, status and payment lifecycle with the correct issuing company.",
+      "body": "An integration needs the correct Hex API environment, an authorized access token with the required scopes, and the issuing-company context. Use the current API schema for your deployment rather than treating a sample payload as a complete contract.\n\nThe core invoice lifecycle is: POST /api/v1/invoices creates a draft; POST /api/v1/invoices/{id}/register submits that draft for registration; GET /api/v1/invoices/{id} checks its result. A customer payment is a separate POST /api/v1/receipts/sales operation.\n\nStore the Hex invoice ID, application status, accepted IRN and any receipt ID/RRN in the external application's records. An invoice-created response is not proof that MoR accepted it. Treat timeouts as uncertain until the existing outcome is checked.\n\nTest in an approved test environment before live financial submissions. Confirm buyer classification, item nature, taxes, payment terms, collection amounts and supported payment methods with your integration administrator. Do not assume selecting an example in Playground configures an external connector automatically.",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts",
+        "apps/back-end/mor/src/routes/receipts/receipts.route.ts",
+        "apps/back-end/mor/src/middlewares/access-token-middleware.ts",
+        "apps/back-end/mor/src/routes/index.ts"
+      ]
+    },
+    {
+      "slug": "hex-api-token-scopes",
+      "locale": "en",
+      "title": "API access tokens, scopes and issuing-company context",
+      "category": "integrations",
+      "summary": "Resolve unauthorized integration requests without sharing token secrets.",
+      "body": "The fiscal API validates an active access token supplied in the Authorization header. The token must not be expired and must include the scope required by the operation. Supported fiscal scopes include mor:invoices, mor:receipts and mor:verify.\n\nSome tokens are bound to an issuing company. For other supported requests, the integration must provide the required seller context, such as x-seller-id. Confirm this setup with your administrator and the current endpoint contract.\n\nA missing, invalid, expired or insufficiently scoped token can produce an unauthorized response. Check the intended environment, token status, expiry, granted scopes and seller association before retrying.\n\nKeep the actual token secret in the external application's protected server configuration. Never paste it into a public article, screenshot, chat transcript or support ticket. Share the endpoint path, method, timestamp and sanitized error instead.",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/mor/src/middlewares/access-token-middleware.ts",
+        "apps/back-end/mor/src/lib/seller.ts",
+        "packages/common/src/constants/permission.ts"
+      ]
+    },
+    {
+      "slug": "hex-api-playground",
+      "locale": "en",
+      "title": "Use the API Playground to test a request",
+      "category": "integrations",
+      "summary": "Choose an example, supply authorized credentials and inspect the response.",
+      "body": "Users with Playground access can open Playground > API. Select the intended operation or example and review the method, URL, path ID and JSON body before sending.\n\nSupply an authorized token secret for the intended environment. Selecting a token entry alone does not prove a usable secret is available. Review any required document ID and provide the Hex identifier or IRN expected by that particular operation.\n\nSend the request only when the environment and data are appropriate for testing. Inspect the returned status, response body and latency. A successful draft-create response must still be followed by registration and result inspection when testing the full invoice lifecycle.\n\nExamples are starting points, not proof of valid buyer information, tax calculations or MoR acceptance. Remove secrets and customer information before sharing diagnostics. Use a protected server integration for external applications; Playground testing does not install an Odoo connector.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/playground/api/-components/use-playground-request.ts",
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts",
+        "apps/back-end/mor/src/middlewares/access-token-middleware.ts",
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts"
+      ]
+    },
+    {
+      "slug": "hex-api-retries",
+      "locale": "en",
+      "title": "Safely handle API timeouts and retries",
+      "category": "integrations",
+      "summary": "Check the existing invoice or receipt before repeating a financial operation.",
+      "body": "A network timeout, gateway error or lost response does not prove that the financial operation failed. The remote authority or Hex may have processed a request before the response was interrupted.\n\nStore the document ID as soon as Hex returns it. Check the existing invoice status with the detail endpoint and inspect its IRN. For payment operations, retain the receipt reference and check RRN, accepted status and invoice balance before another submission.\n\nDo not automatically create a second draft or payment whenever a request times out. Confirm the deployed endpoint's duplicate-protection behavior with your integration administrator; do not assume an arbitrary external ID or header guarantees idempotency.\n\nSend support a sanitized request time, method, endpoint, document reference and response/error. Exclude authorization headers, private keys and signatures. Keep uncertain requests in a reconciliation process until their actual outcome is known.",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts",
+        "apps/back-end/mor/src/routes/receipts/receipts.route.ts",
+        "apps/back-end/mor/src/routes/receipts/handler/sales-receipt.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-buyer-validation-errors",
+      "locale": "en",
+      "title": "Invalid buyer TIN or legal-name registration errors",
+      "category": "troubleshooting",
+      "summary": "Review the actual buyer and authority error before retrying the invoice.",
+      "body": "A buyer-validation rejection can identify malformed TIN data, a buyer that cannot be found, or a mismatch in the buyer's expected identity. An application's ability to save the buyer does not guarantee authority acceptance during invoice registration.\n\nOpen the invoice to confirm which buyer was actually selected. Review the buyer's legal name, TIN, government flag and required identification details in Buyers. Do not use another company's valid TIN to make a different customer pass validation.\n\nFor a Walk-in transaction, confirm Walk-in (B2C) was selected. Its phone or email is a notification contact and should not cause another saved company to become the legal buyer.\n\nRecord the exact sanitized error and the existing invoice reference. Have the responsible user correct the underlying information and determine the appropriate retry or correction workflow. Do not create repeated invoices while the buyer issue remains unresolved.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/buyers/-components/buyer-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-tax-validation-errors",
+      "locale": "en",
+      "title": "Tax amount mismatch or item-validation errors",
+      "category": "troubleshooting",
+      "summary": "Compare the submitted line values, item configuration and registration message.",
+      "body": "If MoR rejects an item or reports an expected tax amount different from the submitted amount, inspect the exact line and message. Review quantity, unit price, percentage discount, any allocated order discount, VAT code, excise rate and supply nature.\n\nIn the current Hex calculation, excise uses gross value before discounts; VAT uses discounted pre-tax value plus excise. A combined TaxAmount may include VAT plus excise and must not be confused with VAT alone.\n\nGoods and services are prepared on separate invoices. HS code and product description information should match the selected catalogue item and the supported authority schema. Do not remove a required code or alter an item's nature only to bypass a rejection.\n\nAsk support or your finance administrator to compare the saved line and actual registration payload. Share a sanitized example and the existing document reference. Repeatedly registering unchanged invalid values will not correct the underlying mismatch.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts",
+        "apps/front-end/dashboard/src/routes/_shell/inventory/-components/catalog-form.tsx",
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-dashboard-connectivity",
+      "locale": "en",
+      "title": "Dashboard not found, connection refused or service unavailable",
+      "category": "troubleshooting",
+      "summary": "Distinguish workspace configuration, connectivity and a fiscal validation rejection.",
+      "body": "Dashboard not found can indicate that the requested tenant address is wrong or the tenant is inactive. Check the organization URL supplied by your administrator and ask them to confirm workspace availability.\n\nIf the same workspace previously worked, an administrator may also need to investigate service or database connectivity. The displayed tenant error is not enough on its own to establish that your organization's data was deleted.\n\nConnection refused or a failed API connection means the browser could not reach the application service. It is different from a MoR validation message for a successfully submitted document. Retrying a financial action repeatedly while services are unavailable can leave its outcome unclear.\n\nRecord the affected page, action, time and exact sanitized message. If an invoice or receipt may already have been submitted, include its existing reference and ask support to check the outcome before repeating the operation.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/components/tenant-error.tsx",
+        "apps/front-end/dashboard/src/lib/get-tenant-info.server.ts",
+        "apps/front-end/dashboard/src/lib/tenant-db.ts"
+      ]
+    },
+    {
+      "slug": "hex-support-evidence",
+      "locale": "en",
+      "title": "What to include when contacting Hex support",
+      "category": "troubleshooting",
+      "summary": "Provide useful document evidence while protecting access credentials and client information.",
+      "body": "Include the organization/workspace, affected feature, action attempted, date and time, and exact sanitized error. For an invoice, receipt or note, include the relevant document reference and describe its current status.\n\nExplain what you expected and what happened. Mention whether the result is a clear validation rejection, a pending outcome or a network interruption. If payments are involved, identify the existing receipt and displayed remaining balance before trying again.\n\nShare a redacted screenshot or a minimal sanitized request/response when needed. Do not send passwords, verification codes, session cookies, access tokens, authorization headers, signatures, certificates, private keys or database connection strings. Remove the token from a public download URL before sharing the URL in an ordinary diagnostic message.\n\nRepeated actions can produce separate events, invoices or receipts. Keep the original references so support can investigate the actual sequence without guessing. Ask your authorized finance or administrator contact to participate when the issue involves tax setup or account access.",
+      "videoUrl": "",
+      "sources": [
+        "packages/mor-data/src/activity-logs.ts",
+        "apps/back-end/mor/src/routes/invoices/invoices.route.ts",
+        "apps/back-end/mor/src/routes/receipts/receipts.route.ts",
+        "apps/back-end/mor/src/middlewares/access-token-middleware.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-pos-checkout",
+      "locale": "en",
+      "title": "Create an invoice and payment through POS",
+      "category": "invoices",
+      "summary": "Understand the cart and the separate checkout stages.",
+      "body": "Open POS, choose the intended Seller and add products or services to the cart. Review quantities, prices and discounts, then select the buyer. Walk-in (B2C) requires at least a phone number or email address in the current flow.\n\nChoose Payment and review the customer, payment method, order discount and available withholding option. Choose Validate to start the checkout sequence.\n\nCheckout shows separate stages: Create draft invoice, Register invoice (IRN), and Sales receipt (payment). A successful first stage does not establish that later stages succeeded. If invoice registration fails, the payment stage may not complete.\n\nWhen an error occurs, inspect the current stage and the existing invoice or receipt result. Do not start a new sale merely because the browser did not show the final success screen. Preserve the document references and ask support to confirm an uncertain outcome.\n\nFor credit or advance invoice preparation with separate later payments, use the standalone Invoices workflow and its Payments tab.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/use-pos-checkout.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx"
+      ]
+    },
+    {
+      "slug": "hex-hs-code-and-unit",
+      "locale": "en",
+      "title": "HS codes, harmonization codes and units of measure",
+      "category": "invoices",
+      "summary": "Review the catalogue classifications sent with an invoice line.",
+      "body": "Inventory item configuration includes Unit of measure and HS code. The invoice line uses the selected item's unit, and the HS code can be carried as its HarmonizationCode in the registration payload.\n\nReview these values with the responsible catalogue or finance user, especially when the product has excise. A missing or inappropriate classification can affect document validation even when the item name and price look correct.\n\nDo not invent an HS code from the product description or reuse another item's code merely to pass registration. Use the classification approved for the actual product or service and the authority-supported unit.\n\nIf MoR rejects a line, capture its item code and sanitized validation message. Check the saved catalogue entry and actual invoice line rather than assuming the values shown on another document were reused correctly.",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/inventory/-components/catalog-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts",
+        "apps/back-end/dashboard/src/routes/mor/hscodes.route.ts",
+        "apps/back-end/dashboard/src/routes/mor/uoms.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-invoice-totals-and-amount-to-collect",
+      "locale": "en",
+      "title": "Invoice total versus Amount to collect",
+      "category": "payments",
+      "summary": "Understand why withholding and receipts change the cash balance.",
+      "body": "Invoice total and Amount to collect can differ. The invoice total describes the registered document value. Withholding credit reduces the cash amount to collect from the customer.\n\nPayments then distinguish Paid, Outstanding and Available. Confirmed receipts contribute to Paid; pending unconfirmed receipts reduce Available until their outcome is resolved. The payment form caps the next amount at the available balance.\n\nFor example, an invoice total of ETB 1,150 with ETB 30 withholding has ETB 1,120 to collect. If ETB 500 is already paid and nothing is pending, ETB 620 remains available for collection. The difference is not a missing payment receipt for the withheld amount.\n\nUse the invoice's Payments tab as the starting point when reviewing these figures. If a displayed withholding or receipt differs from the intended transaction, ask your finance administrator or support to inspect the original document and its related receipts.",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/invoice-payment.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx"
+      ]
+    },
+    {
+      "slug": "hex-cancelled-document-and-payment",
+      "locale": "en",
+      "title": "Can I record a payment on a cancelled invoice or a note?",
+      "category": "payments",
+      "summary": "The collection action requires an eligible registered original invoice.",
+      "body": "The current invoice payment action requires a REGISTERED original INV document with an IRN and an available balance. A cancelled invoice, credit note or debit note does not satisfy that original-invoice collection condition.\n\nIf an invoice was cancelled after earlier receipts were created, do not assume those receipts were automatically reversed or refunded. Inspect the related documents and have your finance team decide the appropriate correction process.\n\nIf Register payment is missing, check document type and status before assuming it is a browser problem. Also review any pending receipt and the remaining balance.\n\nWhen the intended source invoice cannot be found or is cancelled, do not switch to a different invoice just to create a receipt. Give support the actual source reference and the business action you need to complete.",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/dashboard/src/routes/mor/invoice-payments.route.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx"
+      ]
+    },
+    {
+      "slug": "hex-create-invoice",
+      "locale": "am",
+      "title": "በHex ደረሰኝ እንዴት መፍጠር ይቻላል?",
+      "category": "invoices",
+      "summary": "ከInvoices ቅጽ ደረሰኝ መፍጠር፣ እቃ መምረጥ እና መመዝገብ።",
+      "body": "ደረሰኝ ለመፍጠር Invoices ይክፈቱ እና Create invoice ይምረጡ።\n\n1. Issuing company እና Buyer ይምረጡ። Walk-in ከሆነ ቢያንስ ስልክ ወይም ኢሜይል ያስገቡ።\n2. Invoice date፣ Sales type እና Payment terms ይመልከቱ።\n3. Add product or service በመጫን ከInventory እቃዎችን ይምረጡ። ያለውን እቃ እንደገና መምረጥ ብዛቱን ይጨምራል።\n4. Quantity፣ Unit price፣ Discount (%) እና Tax ያረጋግጡ። እቃና አገልግሎት በተለያዩ ደረሰኞች መሆን አለባቸው።\n5. ካስፈለገ Order discount እና Apply withholding ይጠቀሙ። Amount to collect ካዩ በኋላ Save and register ይጫኑ።\n\nቁጥሩ በራሱ ይሰጣል። ከመላክ በኋላ MoR ውጤት እና IRN ያረጋግጡ። ይህ ቅጽ ደረሰኙን ብቻ ይመዘግባል፤ የተቀበሉትን ክፍያ ከPayments በተለየ ይመዝግቡ።",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-model.ts",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "apps/back-end/dashboard/src/routes/mor/invoice-payments.route.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-buyer-transaction-types",
+      "locale": "am",
+      "title": "የB2B፣ B2C እና B2G ገዢዎች ልዩነት",
+      "category": "invoices",
+      "summary": "የመንግስት ገዢ ምልክት እና TIN የግብይት አይነቱን ይወስናሉ።",
+      "body": "Hex በአሁኑ ቅጽ የገዢውን አይነት ከGovernment buyer (B2G) ምልክት እና TIN ይለያል።\n\nGovernment buyer ከተከፈተ B2G ይሆናል። ይህ ምልክት ሳይኖር TIN ካለ B2B ይሆናል። ሁለቱም ከሌሉ B2C ይሆናል። Walk-in ምርጫ ሁልጊዜ B2C ነው።\n\nበBuyers የገዢውን ህጋዊ ስም፣ TIN እና Government buyer ምልክት ይመልከቱ። TIN መኖሩ ብቻ በMoR እንደሚቀበል ዋስትና አይሰጥም።\n\nየWithholding receipts የSupplier ዝርዝር የሚያሳየው Active የሆነ፣ TIN ያለው እና የመንግስት ገዢ ያልሆነ መዝገብ ብቻ ነው።",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "apps/front-end/dashboard/src/routes/_shell/buyers/-components/buyer-form.tsx",
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-walk-in-customer",
+      "locale": "am",
+      "title": "የWalk-in Customer ደረሰኝ መፍጠር",
+      "category": "invoices",
+      "summary": "ስልክና ኢሜይል ለማሳወቂያ ናቸው፤ ገዢውን ወደ ሌላ ድርጅት አይቀይሩም።",
+      "body": "ለተራ ደንበኛ Walk-in (B2C) ይምረጡ። በአሁኑ ቅጽ ቢያንስ አንድ ስልክ ወይም ኢሜይል ያስፈልጋል።\n\nህጋዊ ስሙ Walk-in Customer ሲሆን ነባሪ ID type ደግሞ KID ነው። ስልክና ኢሜይል ለደረሰኝ ማሳወቂያ ይጠቀማሉ። ከሌላ የተመዘገበ ገዢ ጋር ቢመሳሰሉም Walk-in ወደዚያ ድርጅት መቀየር የለበትም።\n\nሽያጩ ለድርጅት ወይም ለመንግስት ገዢ ከሆነ የዚያን ገዢ መዝገብ በግልጽ ይምረጡ። ከመመዝገብ በፊት ስምና የግብይት አይነት ያረጋግጡ። ያልተጠበቀ ድርጅት ከታየ ድጋፍ ይጠይቁ፤ ደረሰኙን አይድገሙ።",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-create-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos.tsx"
+      ]
+    },
+    {
+      "slug": "hex-invoice-payments",
+      "locale": "am",
+      "title": "የደረሰኝ ክፍያ መመዝገብ",
+      "category": "payments",
+      "summary": "ደረሰኝ ከተመዘገበ በኋላ የተቀበሉትን ገንዘብ በPayments ይመዝግቡ።",
+      "body": "ደረሰኙ በትክክል ከተመዘገበ በኋላ Payments ይክፈቱ። Invoice total፣ Withholding፣ Amount to collect፣ Paid እና Remaining ይመልከቱ።\n\nRegister payment ይምረጡ፣ የክፍያ ዘዴን ይምረጡ እና የተቀበሉትን መጠን ያስገቡ። መጠኑ ከሚቀረው ገንዘብ መብለጥ የለበትም። ከሁለት አስርዮሽ በላይ አይጠቀሙ።\n\nከመላክ በኋላ የPayment receipt ውጤት ያረጋግጡ። Pending ክፍያ ካለ ሌላ ከመመዝገብ በፊት ያንን መመርመር ያስፈልጋል።\n\nSave and register በደረሰኝ ቅጽ ደረሰኙን ብቻ ይመዘግባል። ክፍያና የክፍያ ደረሰኝ የተለየ ደረጃ ናቸው።",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx",
+        "packages/common/src/invoice-payment.ts",
+        "apps/back-end/dashboard/src/routes/mor/invoice-payments.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-register-payment-disabled",
+      "locale": "am",
+      "title": "Register payment ለምን አይሰራም?",
+      "category": "payments",
+      "summary": "የደረሰኝ ሁኔታ፣ IRN፣ ቀሪ ክፍያና Pending receipt ያረጋግጡ።",
+      "body": "Register payment ለመጠቀም የደረሰኙ ሁኔታ REGISTERED፣ document type ደግሞ INV መሆን አለበት። IRN እና ከዜሮ በላይ የሚሰበሰብ ቀሪ ገንዘብ ያስፈልጋሉ።\n\nየተሰረዘ፣ Draft ወይም Failed ደረሰኝ እንዲሁም Credit note ወይም Debit note ይህን የመደበኛ ደረሰኝ ክፍያ አያሟሉም።\n\nበPayments ውስጥ Remaining እና Pending መልዕክት ይመልከቱ። መጠን ሲታደስ፣ ሌላ ማስገባት ሲካሄድ ወይም Pending ክፍያ ሲኖር አዝራሩ ሊዘጋ ይችላል።\n\nችግሩ ከቀጠለ የደረሰኙን ማጣቀሻና ስህተቱን ለድጋፍ ይላኩ። ክፍያን በግድ ለማስመዝገብ ሌላ ደረሰኝ አይፍጠሩ።",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/dashboard/src/routes/mor/invoice-payments.route.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-partial-payment-and-overpayment",
+      "locale": "am",
+      "title": "ከፊል ክፍያ እና ከቀሪው የሚበልጥ ክፍያ",
+      "category": "payments",
+      "summary": "የሚቀጥለው ክፍያ ከAvailable መጠን መብለጥ የለበትም።",
+      "body": "ለተፈቀደ ደረሰኝ ከፊል ክፍያ መመዝገብ ይቻላል። መጠኑ ከዜሮ በላይ፣ እስከ ሁለት አስርዮሽ እና ከAvailable ያልበለጠ መሆን አለበት።\n\nAmount to collect ከደረሰኝ ድምር ላይ የተቀነሰውን withholding ያካትታል። Paid የተረጋገጡ ክፍያዎችን ያሳያል። Pending ክፍያ ደግሞ እስኪረጋገጥ ድረስ የሚቀጥለውን Available ይቀንሳል።\n\nለምሳሌ ETB 1,000 ለመሰብሰብ ካለ እና ETB 400 ከተከፈለ፣ Pending ከሌለ ETB 600 ብቻ ይቀራል። ETB 700 ማስገባት አይፈቀድም።\n\nቀሪው የተለየ ከመሰለ ከመላክ በፊት የቀደሙትን receipts እና withholding ያረጋግጡ።",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/invoice-payment.ts",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-receipt-action.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/invoice-payments.tsx"
+      ]
+    },
+    {
+      "slug": "hex-supplier-withholding-receipt",
+      "locale": "am",
+      "title": "የአቅራቢ Withholding receipt መመዝገብ",
+      "category": "payments",
+      "summary": "ከሌላ ድርጅት ለተቀበሉት ደረሰኝ የተቀነሰ ግብር ደረሰኝ መፍጠር።",
+      "body": "ይህ የአቅራቢ withholding ደረሰኝ ለሌላ ድርጅት የሚከፍሉት ክፍያ ላይ ነው። ለራስዎ የሽያጭ ደረሰኝ ከደንበኛ የተቀበሉትን ክፍያ ከመመዝገብ የተለየ ነው።\n\n1. Receipts > Withholding receipts ይክፈቱ እና Register withholding receipt ይምረጡ።\n2. Issuing company እና Supplier ይምረጡ። Supplier ከBuyers የሚመረጥ Active፣ TIN ያለው እና የመንግስት ገዢ ያልሆነ መሆን አለበት።\n3. Supplier IRN፣ Receipt date እና VAT ያልጨመረ Subtotal ያስገቡ።\n4. በራሱ የተሰላውን 3% እና Bill reference ይመልከቱ።\n5. Review and register ይምረጡ፣ ዝርዝሩን ያረጋግጡ እና ይመዝግቡ።\n\nአቅራቢውና አውጪ ድርጅቱ የተለያዩ መሆን አለባቸው። ውጤቱ ግልጽ ካልሆነ ሌላ ከመፍጠር በፊት የተፈጠረውን receipt ይመልከቱ።",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx",
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts",
+        "packages/common/src/withholding.ts"
+      ]
+    },
+    {
+      "slug": "hex-withholding-supplier-missing",
+      "locale": "am",
+      "title": "አቅራቢው በWithholding Supplier ዝርዝር ለምን አይታይም?",
+      "category": "payments",
+      "summary": "Active፣ TIN እና Government buyer መስኮችን በBuyers ያረጋግጡ።",
+      "body": "የWithholding Supplier ዝርዝር ከBuyers ብቻ ይመጣል። አቅራቢው Active መሆን፣ TIN መኖር እና Government buyer (B2G) መዘጋት ያስፈልጋል።\n\nBuyers ይክፈቱ፣ የአቅራቢውን ህጋዊ ስም ይፈልጉ እና እነዚህን መስኮች ያረጋግጡ። በኋላ ወደ Withholding receipts ተመልሰው እንደገና ይፈልጉ።\n\nየመንግስት ገዢዎች በዚህ ቅጽ አይካተቱም። አውጪ ድርጅቱን እንደ አቅራቢ መምረጥም አይቻልም። ምርጫው እንዲሰራ ብቻ ሀሰተኛ TIN አያስገቡ። አቅራቢው የማይሟላ ከሆነ የፋይናንስ ኃላፊዎን ያማክሩ።",
+      "videoUrl": "",
+      "sources": [
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/buyers/-components/buyer-form.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/pos/-components/pos-data.ts"
+      ]
+    },
+    {
+      "slug": "hex-supplier-withholding-amount",
+      "locale": "am",
+      "title": "የአቅራቢ withholding መጠን እንዴት ይሰላል?",
+      "category": "payments",
+      "summary": "Subtotal በ3% ተባዝቶ ወደ ሁለት አስርዮሽ ይጠጋጋል።",
+      "body": "በዳሽቦርድ የአቅራቢ withholding ቅጽ የሚገባው Subtotal ያለ VAT የሆነው ድምር ነው። የሚቀነሰው መጠን Subtotal × 3% ነው።\n\nለምሳሌ Subtotal ETB 100,000 ከሆነ የwithholding መጠን ETB 3,000 ይሆናል። ይህ የአሁኑን ሶፍትዌር ስሌት የሚያሳይ ምሳሌ ነው፤ ትክክለኛውን የግብይት ሁኔታ ከፋይናንስ ኃላፊዎ ጋር ያረጋግጡ።\n\nይህ ቅጽ የPOS የሽያጭ withholding ገደቦችን አይጠቀምም። ለዚህ መንግስታዊ ያልሆነ አቅራቢ የመንግስት VAT withholding አይጨምርም።\n\nVAT የተጨመረበትን ድምር በSubtotal አያስገቡ። ከመመዝገብ በፊት በReview and register የሚቀነሰውን መጠን ያረጋግጡ።",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/withholding.ts",
+        "apps/front-end/dashboard/src/routes/_shell/receipts/withholding/new.tsx",
+        "apps/back-end/dashboard/src/routes/mor/withholding.route.ts"
+      ]
+    },
+    {
+      "slug": "hex-credit-note",
+      "locale": "am",
+      "title": "ክሬዲት ኖት እንዴት መፍጠር ይቻላል?",
+      "category": "invoices",
+      "summary": "ከተመዘገበ ዋና ደረሰኝ የተመረጡ መስመሮችን በመጠቀም ክሬዲት ኖት ይፍጠሩ።",
+      "body": "REGISTERED የሆነ ዋና INV ደረሰኝ ይክፈቱ። IRN መኖሩን ያረጋግጡ እና በMoR ክፍል Credit note ይምረጡ።\n\nምክንያቱን ይጻፉ፣ የሚካተቱትን የዋናውን ደረሰኝ መስመሮች ይምረጡ እና ብዛትና ዋጋ ይመልከቱ። የክሬዲት ብዛት ከዜሮ በላይ መሆን አለበት፤ ከዋናው መስመር ብዛት መብለጥ የለበትም።\n\nከመላክ በኋላ የተፈጠረውን CRE ደረሰኝ ሁኔታና MoR ውጤት ያረጋግጡ። ኖቱ ዋናውን IRN ያጣቅሳል እና payment mode እና payment terms ከዋናው ይወስዳል።\n\nክሬዲት ኖት መፍጠር ዋናውን ደረሰኝ መሰረዝ ወይም ገንዘብ መመለስ እንደተከናወነ አያረጋግጥም። ተዛማጅ ክፍያዎችን ከፋይናንስ ኃላፊዎ ጋር ይመልከቱ።",
+      "videoUrl": "",
+      "sources": [
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/use-invoice-mor-actions.tsx",
+        "apps/front-end/dashboard/src/routes/_shell/invoices/-components/issue-note-dialog.tsx",
+        "apps/back-end/dashboard/src/routes/mor/issue-note-body.ts"
+      ]
+    },
+    {
+      "slug": "hex-public-download-errors",
+      "locale": "am",
+      "title": "ከኢሜይል ወይም SMS የመጣ ደረሰኝ ማውረጃ ሊንክ አይሰራም",
+      "category": "troubleshooting",
+      "summary": "ሙሉ ሊንክ፣ ትክክለኛ ድረገጽ እና የሰነዱ ሁኔታ ያረጋግጡ።",
+      "body": "ከኢሜይል ወይም SMS የመጣውን ሙሉ ሊንክ ይክፈቱ። የሊንኩ token ክፍል ያስፈልጋል፤ ሊንኩን መቁረጥ ወይም token ማስወገድ ማውረዱን ሊያግድ ይችላል።\n\nአድራሻው ወደ ድርጅቱ ትክክለኛ የተሰማራ ዳሽቦርድ መሄዱን ያረጋግጡ። የልማት ኮምፒውተር ብቻ የሚደርስበት አድራሻ ለደንበኛ አይሰራም።\n\nማውረድ ለተፈቀደ የተቀበለ ሰነድ ይሰራል። Draft፣ Pending ወይም Failed ውጤት ከተመዘገበ ሰነድ የተለየ ነው።\n\nስህተት ካለ ማጣቀሻና የሙከራውን ሰዓት ለድጋፍ ይስጡ። ሙሉ private ሊንክ ወይም token በይፋ አያጋሩ፤ ለሪፖርት የtoken ክፍልን ያስወግዱ።",
+      "videoUrl": "",
+      "sources": [
+        "packages/back-end/src/public-documents.ts",
+        "apps/back-end/dashboard/src/routes/public/public-documents.route.ts"
+      ],
+      "isFaq": true
+    },
+    {
+      "slug": "hex-roles-and-permissions",
+      "locale": "am",
+      "title": "ሚናዎች፣ ፈቃዶች እና የጎደሉ ሜኑዎች",
+      "category": "account",
+      "summary": "የተጠቃሚው ሚና የሚታዩ ሜኑዎችንና የሚፈቀዱ ተግባራትን ይወስናል።",
+      "body": "ወደ Hex መግባት ብቻ ሁሉንም ባህሪ ለመጠቀም ፈቃድ አይሰጥም። ሜኑዎች እና ተግባራት በተመደቡ ፈቃዶች መሰረት ይታያሉ።\n\nCashier ለPOS፣ Store Keeper ለInventory፣ Accountant ለInvoices፣ Buyers እና Receipts ተግባራት ይጠቀማሉ። Developer ለPlayground እና activity logs ፈቃድ አለው። Admin እና Owner ሰፊ የአስተዳደር ሃላፊነት አላቸው።\n\nሜኑ ካልታየ ወይም Forbidden ከተባለ የድርጅቱን አስተዳዳሪ በትክክለኛው workspace የተመደበውን ሚና እንዲያይ ይጠይቁ።\n\nየሌላ ሰው የይለፍ ቃል፣ session cookie ወይም token አይጠቀሙ። የአንድ tenant ፈቃድ የሌላ tenant ሰነዶችን አይፈቅድም።",
+      "videoUrl": "",
+      "sources": [
+        "packages/common/src/constants/permission.ts",
+        "apps/front-end/dashboard/src/lib/dashboard-nav.ts"
+      ],
+      "isFaq": true
+    }
+  ]
+}

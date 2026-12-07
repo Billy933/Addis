@@ -1,0 +1,13 @@
+import { Hono } from 'hono';
+import { errorHandler } from './middleware/error-handler';
+import { registerHttpMiddleware } from './middleware/http';
+import { scannerRoutes } from './modules/attachments/scanner.route';
+import { apiRoutes } from './routes';
+import type { AppEnv } from './types/context';
+export const app = new Hono<AppEnv>();
+registerHttpMiddleware(app);
+app.route('/internal', scannerRoutes);
+app.route('/', apiRoutes);
+app.get('/', (c) => c.json({ data: { service: 'Hex Support API' } }));
+app.notFound((c) => c.json({ error: 'Endpoint not found' }, 404));
+app.onError(errorHandler);

@@ -1,0 +1,8 @@
+# Apply only to the existing hex-support Deployment, using an administrator kubeconfig.
+spec:
+  template:
+    spec:
+      containers:
+        - name: api
+          image: swr.et-global-1.ethiotelecom.et/erprelatedproduct/hex-support-api:prod
+          imagePullPolicy: Always

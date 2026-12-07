@@ -1,0 +1,20 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+coverage/
+*.log
+.DS_Store
+
+.turbo/
+.tanstack/
+
+routeTree.gen.ts
+
+# Generated Taste design-check reports and browser state.
+.taste-skill/
+
+# Local caches and backup archives.
+.cache/
+_backups/

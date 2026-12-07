@@ -1,0 +1,15 @@
+node_modules
+.env*
+!.env.example
+dist
+apps/front-end/support/dist
+.git
+coverage
+*.log
+
+**/node_modules
+**/dist
+**/.env*
+!**/.env.example
+**/.turbo
+**/.tanstack

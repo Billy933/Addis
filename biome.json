@@ -1,0 +1,47 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+  "files": {
+    "includes": [
+      "apps/**/src/**",
+      "!apps/front-end/support/src/vendor/taste/**/*.js",
+      "apps/**/tests/**",
+      "apps/**/package.json",
+      "apps/**/tsconfig.json",
+      "apps/**/tsup.config.ts",
+      "apps/**/vite.config.ts",
+      "apps/**/server.mjs",
+      "apps/**/index.html",
+      "packages/**/*.ts",
+      "packages/**/package.json",
+      "packages/**/tsconfig*.json",
+      "!packages/**/dist",
+      "scripts/**",
+      "tests/**",
+      "package.json",
+      "tsconfig*.json",
+      "turbo.json",
+      "!apps/**/routeTree.gen.ts",
+      "apps/**/scripts/**"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}

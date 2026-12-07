@@ -1,0 +1,313 @@
+# Hex Support pipeline: validate -> docker build/push -> kubectl rollout restart
+#
+# Same restart-only pattern as hex, targeting the confirmed existing installation:
+#   docker-deploy -> :dev images + namespace hex-support-dev
+#   main          -> :prod images + namespace hex-support-dev
+# Images/pull policies and scoped RBAC are configured once by a cluster admin.
+#
+# CI/CD variables (group or project):
+#   SUPPORT_KUBECONFIG (project File variable for the existing Support cluster)
+#   TELE_REGISTRY, TELE_REGISTRY_USER, TELE_REGISTRY_PASSWORD
+#   FORCE_BUILD_ALL=true  (optional — rebuild both images on a manual run)
+#   KUBECTL_IMAGE        (optional — shell-capable kubectl image in a reachable registry)
+#   SUPPORT_NS_DEV / SUPPORT_NS_PROD (both default to the existing hex-support-dev namespace)
+#   SUPPORT_API_DEPLOYMENT_DEV / SUPPORT_WEB_DEPLOYMENT_DEV (existing dev deployment names)
+#   SUPPORT_API_DEPLOYMENT_PROD / SUPPORT_WEB_DEPLOYMENT_PROD (existing production deployment names)
+#
+# Dev host: https://hex-support-dev.hexerp.et
+# First-time cluster apply (admin kubeconfig):
+#   kubectl apply -f deploy/k8s/ -n hex-support-dev
+#   kubectl -n hex-support-dev create secret generic hex-support-env --from-env-file=...
+#   ensure imagePullSecret "image-secret" exists in the namespace
+
+variables:
+  GIT_DEPTH: "0"
+  GIT_CLEAN_FLAGS: >-
+    -ffdx
+    -e .pnpm-store/
+    -e node_modules/
+    -e apps/**/node_modules/
+    -e packages/**/node_modules/
+  DOCKER_BUILDKIT: "1"
+  BUILDX_NO_DEFAULT_ATTESTATIONS: "1"
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+  SUPPORT_NS_DEV: "hex-support-dev"
+  SUPPORT_NS_PROD: "hex-support-dev"
+  SUPPORT_API_DEPLOYMENT_DEV: "hex-support"
+  SUPPORT_WEB_DEPLOYMENT_DEV: "hex-support-web"
+  SUPPORT_API_DEPLOYMENT_PROD: "hex-support"
+  SUPPORT_WEB_DEPLOYMENT_PROD: "hex-support-web"
+  KUBECTL_IMAGE: "alpine/k8s:1.28.15"
+  IMAGE_API_DEV: "$TELE_REGISTRY/erprelatedproduct/hex-support-api:dev"
+  IMAGE_WEB_DEV: "$TELE_REGISTRY/erprelatedproduct/hex-support-web:dev"
+  IMAGE_API_PROD: "$TELE_REGISTRY/erprelatedproduct/hex-support-api:prod"
+  IMAGE_WEB_PROD: "$TELE_REGISTRY/erprelatedproduct/hex-support-web:prod"
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH =~ /^(main|docker-deploy)$/ && $CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_COMMIT_BRANCH =~ /^(main|docker-deploy)$/ && $CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_COMMIT_BRANCH =~ /^(main|docker-deploy)$/ && $CI_PIPELINE_SOURCE == "api"'
+    - if: '$CI_COMMIT_BRANCH =~ /^(main|docker-deploy)$/ && $CI_PIPELINE_SOURCE == "trigger"'
+    - if: '$CI_COMMIT_BRANCH =~ /^(main|docker-deploy)$/ && $CI_PIPELINE_SOURCE == "pipeline"'
+
+default:
+  interruptible: true
+
+stages:
+  - validate
+  - build
+  - restart
+
+.validate:
+  stage: validate
+  image: node:24-bookworm-slim
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@10.20.0 --activate
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile --prefer-offline
+  cache:
+    key:
+      files: [pnpm-lock.yaml]
+    paths: [.pnpm-store]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH =~ /^(main|docker-deploy)$/ && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+
+validate:
+  extends: .validate
+  script:
+    - pnpm check
+    - pnpm test
+
+.build_image:
+  stage: build
+  timeout: 1h
+  image: docker:latest
+  resource_group: hex-support-docker-build
+  before_script:
+    - df -h || true
+    - docker buildx version
+    - docker buildx prune -af --filter 'type!=exec.cachemount' --min-free-space 5gb || true
+  script:
+    - printf '%s' "$TELE_REGISTRY_PASSWORD" | docker login -u "$TELE_REGISTRY_USER" --password-stdin "$TELE_REGISTRY"
+    - |
+      set -eu
+      echo "Building $IMAGE from $DOCKERFILE"
+      docker build -f "$DOCKERFILE" -t "$IMAGE" .
+      for attempt in 1 2 3 4 5; do
+        echo "Push attempt ${attempt}/5 ..."
+        if docker push "$IMAGE"; then
+          break
+        fi
+        if [ "$attempt" -eq 5 ]; then
+          echo "Registry push failed after 5 attempts"
+          exit 1
+        fi
+        sleep 30
+      done
+      docker rmi "$IMAGE" || true
+    - docker buildx prune -af --filter 'type!=exec.cachemount' --min-free-space 5gb || true
+    - df -h || true
+
+.rules_build_api_dev:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "docker-deploy" && $FORCE_BUILD_ALL == "true"'
+    - if: '$CI_COMMIT_BRANCH == "docker-deploy" && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+      changes: &changes_api
+        - apps/back-end/support/**/*
+        - packages/**/*
+        - docs/sql/**/*
+        - scripts/**/*
+        - pnpm-lock.yaml
+        - package.json
+        - pnpm-workspace.yaml
+        - turbo.json
+        - tsconfig.json
+        - tsconfig.base.json
+        - .gitlab-ci.yml
+
+.rules_build_web_dev:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "docker-deploy" && $FORCE_BUILD_ALL == "true"'
+    - if: '$CI_COMMIT_BRANCH == "docker-deploy" && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+      changes: &changes_web
+        - apps/front-end/support/**/*
+        - packages/**/*
+        - pnpm-lock.yaml
+        - package.json
+        - pnpm-workspace.yaml
+        - turbo.json
+        - tsconfig.json
+        - tsconfig.base.json
+        - .gitlab-ci.yml
+
+.rules_build_api_prod:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $FORCE_BUILD_ALL == "true"'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+      changes: *changes_api
+
+.rules_build_web_prod:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $FORCE_BUILD_ALL == "true"'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+      changes: *changes_web
+
+build-api-dev:
+  extends:
+    - .build_image
+    - .rules_build_api_dev
+  needs: [validate]
+  variables:
+    DOCKERFILE: apps/back-end/support/Dockerfile
+    IMAGE: $IMAGE_API_DEV
+
+build-web-dev:
+  extends:
+    - .build_image
+    - .rules_build_web_dev
+  needs: [validate]
+  variables:
+    DOCKERFILE: apps/front-end/support/Dockerfile
+    IMAGE: $IMAGE_WEB_DEV
+
+build-api-prod:
+  extends:
+    - .build_image
+    - .rules_build_api_prod
+  needs: [validate]
+  variables:
+    DOCKERFILE: apps/back-end/support/Dockerfile
+    IMAGE: $IMAGE_API_PROD
+
+build-web-prod:
+  extends:
+    - .build_image
+    - .rules_build_web_prod
+  needs: [validate]
+  variables:
+    DOCKERFILE: apps/front-end/support/Dockerfile
+    IMAGE: $IMAGE_WEB_PROD
+
+.restart_one:
+  stage: restart
+  interruptible: false
+  resource_group: "hex-support-${SUPPORT_NS}-${DEPLOYMENT_NAME}"
+  image:
+    name: $KUBECTL_IMAGE
+    entrypoint: [""]
+    # The runner must allow if-not-present; an existing cached image is required.
+    pull_policy: [always, if-not-present]
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - api_failure
+      - job_execution_timeout
+  script:
+    - |
+      set -eu
+      KUBECONFIG_VALUE="${KUBECONFIG_SOURCE:-}"
+      if [ -z "$KUBECONFIG_VALUE" ]; then
+        echo "Set SUPPORT_KUBECONFIG as a project File variable for the existing Support cluster."
+        exit 1
+      fi
+      case "$KUBECONFIG_VALUE" in
+        /*)
+          if [ ! -r "$KUBECONFIG_VALUE" ]; then
+            echo "Configured kubeconfig file is not readable."
+            exit 1
+          fi
+          export KUBECONFIG="$KUBECONFIG_VALUE"
+          ;;
+        *)
+          umask 077
+          printf '%s' "$KUBECONFIG_VALUE" > /tmp/kubeconfig.yml
+          chmod 600 /tmp/kubeconfig.yml
+          export KUBECONFIG=/tmp/kubeconfig.yml
+          ;;
+      esac
+      KUBE_CONTEXT="$(kubectl config current-context)"
+      KUBE_SERVER="$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')"
+      printf 'Rollout target: context=%s namespace=%s deployment=%s\n' "$KUBE_CONTEXT" "$SUPPORT_NS" "$DEPLOYMENT_NAME"
+      printf 'API server: %s\n' "$KUBE_SERVER"
+      echo "Images, pull policies and RBAC must already be configured by the cluster admin, as in Hex."
+      if ! CURRENT_IMAGE="$(kubectl get deployment "$DEPLOYMENT_NAME" -n "$SUPPORT_NS" -o "jsonpath={.spec.template.spec.containers[?(@.name=='${CONTAINER_NAME}')].image}")"; then
+        echo "Verify the Support cluster, deployment name and get permission for this account."
+        exit 1
+      fi
+      if [ "$CURRENT_IMAGE" != "$EXPECTED_IMAGE" ]; then
+        printf 'Deployment image does not match this release: current=%s expected=%s\n' "$CURRENT_IMAGE" "$EXPECTED_IMAGE"
+        echo "The cluster admin must configure the matching image and Always pull policy before CI restarts it."
+        exit 1
+      fi
+      PULL_POLICY="$(kubectl get deployment "$DEPLOYMENT_NAME" -n "$SUPPORT_NS" -o "jsonpath={.spec.template.spec.containers[?(@.name=='${CONTAINER_NAME}')].imagePullPolicy}")"
+      if [ "$PULL_POLICY" != Always ]; then
+        echo "The cluster admin must set imagePullPolicy=Always before restarting a reused image tag."
+        exit 1
+      fi
+      if ! kubectl rollout restart "deployment/${DEPLOYMENT_NAME}" -n "${SUPPORT_NS}"; then
+        echo "Verify SUPPORT_KUBECONFIG points to the existing cluster and its account can restart this deployment."
+        echo "Admin setup: docs/website-integration.md#cluster-admin-setup-for-hex-style-restarts"
+        exit 1
+      fi
+      kubectl rollout status "deployment/${DEPLOYMENT_NAME}" -n "${SUPPORT_NS}" --timeout=600s
+
+restart-api-dev:
+  extends: .restart_one
+  needs: [build-api-dev]
+  variables:
+    KUBECONFIG_SOURCE: $SUPPORT_KUBECONFIG
+    SUPPORT_NS: $SUPPORT_NS_DEV
+    DEPLOYMENT_NAME: $SUPPORT_API_DEPLOYMENT_DEV
+    CONTAINER_NAME: api
+    EXPECTED_IMAGE: $IMAGE_API_DEV
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "docker-deploy" && $FORCE_BUILD_ALL == "true"'
+    - if: '$CI_COMMIT_BRANCH == "docker-deploy" && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+      changes: *changes_api
+
+restart-web-dev:
+  extends: .restart_one
+  needs: [build-web-dev]
+  variables:
+    KUBECONFIG_SOURCE: $SUPPORT_KUBECONFIG
+    SUPPORT_NS: $SUPPORT_NS_DEV
+    DEPLOYMENT_NAME: $SUPPORT_WEB_DEPLOYMENT_DEV
+    CONTAINER_NAME: web
+    EXPECTED_IMAGE: $IMAGE_WEB_DEV
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "docker-deploy" && $FORCE_BUILD_ALL == "true"'
+    - if: '$CI_COMMIT_BRANCH == "docker-deploy" && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+      changes: *changes_web
+
+restart-api-prod:
+  extends: .restart_one
+  needs: [build-api-prod]
+  variables:
+    KUBECONFIG_SOURCE: $SUPPORT_KUBECONFIG
+    SUPPORT_NS: $SUPPORT_NS_PROD
+    DEPLOYMENT_NAME: $SUPPORT_API_DEPLOYMENT_PROD
+    CONTAINER_NAME: api
+    EXPECTED_IMAGE: $IMAGE_API_PROD
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $FORCE_BUILD_ALL == "true"'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+      changes: *changes_api
+
+restart-web-prod:
+  extends: .restart_one
+  needs: [build-web-prod]
+  variables:
+    KUBECONFIG_SOURCE: $SUPPORT_KUBECONFIG
+    SUPPORT_NS: $SUPPORT_NS_PROD
+    DEPLOYMENT_NAME: $SUPPORT_WEB_DEPLOYMENT_PROD
+    CONTAINER_NAME: web
+    EXPECTED_IMAGE: $IMAGE_WEB_PROD
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $FORCE_BUILD_ALL == "true"'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE =~ /^(push|web|api|trigger|pipeline)$/'
+      changes: *changes_web

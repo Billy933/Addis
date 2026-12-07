@@ -1,0 +1,20 @@
+# Addissystems — E-invoicing software in Ethiopia
+
+> Addissystems provides e-invoicing software for Ethiopian businesses, with invoice creation, transaction tracking, team access, reporting and ERP or POS integration options. The team is based in Addis Ababa.
+
+This directory summarizes the public website and links to its product information, plans, service coverage and support resources.
+
+## Product and business information
+
+- [Homepage](https://www.addissystems.et/): Overview of Addissystems e-invoicing software for businesses in Ethiopia.
+- [Product overview](https://www.addissystems.et/#product): Product, checkout and business workflow overview.
+- [Solutions](https://www.addissystems.et/#solutions): Invoice tracking, transaction reports, integration options and business access management.
+- [Plans](https://www.addissystems.et/#plans): Starter, Business and Enterprise plans. Pricing is available on request and tailored to the business.
+- [About and service coverage](https://www.addissystems.et/#company): Addis Ababa-based team supporting businesses in Addis Ababa, Dire Dawa, Adama, Hawassa, Bahir Dar, Mekelle, Jimma, Gondar, Jigjiga in the Somali Region, Asosa and other cities across Ethiopia.
+- [Contact and demos](https://www.addissystems.et/contact): Request a demonstration, discuss requirements or ask for a quote.
+
+## Help and published answers
+
+- [Help center](https://www.addissystems.et/help): Access published guidance and customer support resources.
+- [Guides](https://www.addissystems.et/knowledge): Browse published product and support articles.
+- [Frequently asked questions](https://www.addissystems.et/knowledge?view=faq): Published answers to product and support questions.

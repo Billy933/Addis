@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "name": "@hex-support/api",
+  "exports": {
+    "./app": "./src/app.ts",
+    "./db": "./src/db/client.ts",
+    "./env": "./src/config/env.ts",
+    "./storage": "./src/lib/storage.ts",
+    "./tickets": "./src/modules/tickets/tickets.service.ts",
+    "./sla": "./src/modules/tickets/sla.service.ts",
+    "./clamav": "./src/lib/clamav.ts",
+    "./jobs": "./src/background/jobs.ts",
+    "./background-runner": "./src/background/runner.ts"
+  },
+  "scripts": {
+    "dev": "node --import ../../../scripts/register-env.mjs ./node_modules/tsx/dist/cli.mjs watch src/index.ts",
+    "build": "tsup",
+    "start": "node --import ../../../scripts/register-env.mjs dist/index.js",
+    "check-types": "tsc --noEmit",
+    "lint": "biome check src tsup.config.ts",
+    "db:apply": "node --import ../../../scripts/register-env.mjs ./node_modules/tsx/dist/cli.mjs ../../../scripts/database.ts apply",
+    "db:iam": "node --import ../../../scripts/register-env.mjs ./node_modules/tsx/dist/cli.mjs ../../../scripts/database.ts iam",
+    "db:provision": "node --import ../../../scripts/register-env.mjs ./node_modules/tsx/dist/cli.mjs ../../../scripts/provision.ts",
+    "db:staff": "node --import ../../../scripts/register-env.mjs ./node_modules/tsx/dist/cli.mjs ../../../scripts/staff.ts",
+    "db:seed": "node --import ../../../scripts/register-env.mjs ./node_modules/tsx/dist/cli.mjs ../../../scripts/seed.ts",
+    "test:integration": "node --import ../../../scripts/register-env.mjs ./node_modules/tsx/dist/cli.mjs --test ../../../tests/integration.ts",
+    "knowledge:import": "node --import ../../../scripts/register-env.mjs ./node_modules/tsx/dist/cli.mjs ../../../scripts/import-hex-knowledge.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.922.0",
+    "@aws-sdk/s3-request-presigner": "^3.922.0",
+    "@hex-support/contracts": "workspace:*",
+    "@hono/node-server": "2.1.5",
+    "@hono/zod-openapi": "1.2.0",
+    "@mesob/auth-hono": "0.6.34",
+    "@mesob/common": "0.6.34",
+    "drizzle-orm": "0.45.2",
+    "hono": "4.13.16",
+    "nodemailer": "10.6.0",
+    "pg": "8.16.0",
+    "resend": "4.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/nodemailer": "6.4.24",
+    "@types/pg": "8.15.2",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

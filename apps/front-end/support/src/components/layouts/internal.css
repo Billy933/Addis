@@ -1,0 +1,76 @@
+.internal-shell {
+  min-height: 100svh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.internal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 80px;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.internal-header-brand,
+.internal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.internal-label {
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.internal-header-actions > a,
+.internal-header-actions > button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.internal-website-link,
+.internal-account-link {
+  font-size: 13px;
+}
+
+.internal-shell .agent-layout {
+  max-width: 1600px;
+  margin-block: 0;
+  padding-block: 32px 64px;
+}
+
+.internal-auth-main {
+  padding: 24px;
+}
+
+.internal-auth-main .auth-page {
+  margin-block: 40px;
+}
+
+@media (max-width: 767px) {
+  .internal-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .internal-header-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 479px) {
+  .internal-label,
+  .internal-header-actions > .internal-account-link {
+    display: none;
+  }
+}

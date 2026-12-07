@@ -1,0 +1,556 @@
+{
+  "mode": "Local production server with synthetic empty public API; not live production",
+  "origin": "https://www.addissystems.et",
+  "pages": [
+    {
+      "route": "/",
+      "status": 200,
+      "localResponseMs": 440,
+      "bytes": 38878,
+      "type": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow, max-image-preview:large",
+      "location": null,
+      "title": "E-invoicing Software in Ethiopia | Addissystems",
+      "titleCount": 1,
+      "description": "Create invoices, manage transactions and connect your ERP or POS with Addissystems. Explore our e-invoicing platform and local support in Addis Ababa.",
+      "canonical": "https://www.addissystems.et/",
+      "h1Count": 1,
+      "robotsMeta": "index, follow, max-image-preview:large",
+      "schemas": [
+        "Organization",
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "localResponseMs": 91,
+      "bytes": 21123,
+      "type": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow, max-image-preview:large",
+      "location": null,
+      "title": "Contact Addissystems | Demos &amp; Sales",
+      "titleCount": 1,
+      "description": "Contact our Addis Ababa team for an e-invoicing demo, a tailored business quote or ERP and POS integration support.",
+      "canonical": "https://www.addissystems.et/contact",
+      "h1Count": 1,
+      "robotsMeta": "index, follow, max-image-preview:large",
+      "schemas": [
+        "ContactPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/help",
+      "status": 200,
+      "localResponseMs": 66,
+      "bytes": 18620,
+      "type": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow, max-image-preview:large",
+      "location": null,
+      "title": "Help Center | Addissystems",
+      "titleCount": 1,
+      "description": "Get help with Hex and Addissystems. Find published guides and FAQ answers, or submit a support request with your company details.",
+      "canonical": "https://www.addissystems.et/help",
+      "h1Count": 1,
+      "robotsMeta": "index, follow, max-image-preview:large",
+      "schemas": [
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/knowledge",
+      "status": 200,
+      "localResponseMs": 72,
+      "bytes": 20027,
+      "type": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow, max-image-preview:large",
+      "location": null,
+      "title": "Guides &amp; FAQ | Addissystems",
+      "titleCount": 1,
+      "description": "Find practical answers about invoices, payments, account access and integrations in our published guides and frequently asked questions.",
+      "canonical": "https://www.addissystems.et/knowledge",
+      "h1Count": 1,
+      "robotsMeta": "index, follow, max-image-preview:large",
+      "schemas": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/knowledge?view=faq",
+      "status": 200,
+      "localResponseMs": 47,
+      "bytes": 20151,
+      "type": "text/html; charset=utf-8",
+      "robotsHeader": "index, follow, max-image-preview:large",
+      "location": null,
+      "title": "Frequently Asked Questions | Addissystems",
+      "titleCount": 1,
+      "description": "Find practical answers about invoices, payments, account access and integrations in our published guides and frequently asked questions.",
+      "canonical": "https://www.addissystems.et/knowledge?view=faq",
+      "h1Count": 1,
+      "robotsMeta": "index, follow, max-image-preview:large",
+      "schemas": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "route": "/internal/sign-in",
+      "status": 200,
+      "localResponseMs": 9,
+      "bytes": 2610,
+      "type": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, follow",
+      "location": null,
+      "title": "Staff Sign In | Addissystems",
+      "titleCount": 1,
+      "description": "Staff workspace for managing support requests and published help content.",
+      "h1Count": 0,
+      "robotsMeta": "noindex, follow",
+      "schemas": []
+    },
+    {
+      "route": "/not-a-page",
+      "status": 404,
+      "localResponseMs": 21,
+      "bytes": 5611,
+      "type": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, follow",
+      "location": null,
+      "title": "Page Not Found | Addissystems",
+      "titleCount": 1,
+      "description": "This page could not be found. Visit the Addissystems website or help center.",
+      "h1Count": 1,
+      "robotsMeta": "noindex, follow",
+      "schemas": []
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "localResponseMs": 10,
+      "bytes": 88,
+      "type": "text/plain; charset=utf-8",
+      "robotsHeader": null,
+      "location": null
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "localResponseMs": 30,
+      "bytes": 395,
+      "type": "application/xml; charset=utf-8",
+      "robotsHeader": null,
+      "location": null,
+      "locations": [
+        "https://www.addissystems.et/",
+        "https://www.addissystems.et/contact",
+        "https://www.addissystems.et/help",
+        "https://www.addissystems.et/knowledge",
+        "https://www.addissystems.et/knowledge?view=faq"
+      ]
+    },
+    {
+      "route": "/llms.txt",
+      "status": 200,
+      "localResponseMs": 19,
+      "bytes": 1714,
+      "type": "text/plain; charset=utf-8",
+      "robotsHeader": null,
+      "location": null
+    },
+    {
+      "route": "/help/",
+      "status": 308,
+      "localResponseMs": 22,
+      "bytes": 0,
+      "type": null,
+      "robotsHeader": null,
+      "location": "/help"
+    },
+    {
+      "route": "/index.html",
+      "status": 308,
+      "localResponseMs": 13,
+      "bytes": 0,
+      "type": null,
+      "robotsHeader": null,
+      "location": "/"
+    }
+  ],
+  "assets": [
+    {
+      "resource": "/brand/addissystems.png",
+      "status": 200,
+      "bytes": 15646,
+      "encoding": null,
+      "cacheControl": "public,max-age=3600"
+    },
+    {
+      "resource": "/design/moments/pinned-chapters/moment.css",
+      "status": 200,
+      "bytes": 7029,
+      "encoding": null,
+      "cacheControl": "public,max-age=3600"
+    },
+    {
+      "resource": "/assets/index-BO5lyREL.js",
+      "status": 200,
+      "bytes": 265009,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/common-WIqn2hP9.js",
+      "status": 200,
+      "bytes": 1209792,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/preload-helper-DeiOTZKJ.js",
+      "status": 200,
+      "bytes": 1193,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/matchContext-DihFq8K9.js",
+      "status": 200,
+      "bytes": 139,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/theme-toggle-DyDhAO8c.js",
+      "status": 200,
+      "bytes": 50387,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/useParams-DUvePdC0.js",
+      "status": 200,
+      "bytes": 803,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/index-D1XgnjBL.css",
+      "status": 200,
+      "bytes": 428732,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/silver-laptop-e-invoice-Csnq91bj.jpg",
+      "status": 200,
+      "bytes": 144248,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/addis-transformer-switchgears-Vhwvu3Gn.png",
+      "status": 200,
+      "bytes": 42493,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/addispay-Dzrknsyd.png",
+      "status": 200,
+      "bytes": 43549,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/bridgetech-CHqOwnYr.png",
+      "status": 200,
+      "bytes": 51884,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/dema-hope-hu3LmVaJ.png",
+      "status": 200,
+      "bytes": 82621,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/photo_2025-10-30_10-36-21-CPIKyw5u.jpg",
+      "status": 200,
+      "bytes": 52008,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/photo_2026-12-02_11-15-22-BptzidhS.jpg",
+      "status": 200,
+      "bytes": 20041,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/photo_2026-12-02_11-16-04-DlLgTYeD.jpg",
+      "status": 200,
+      "bytes": 72983,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/inventory-BG1WJMt4.webp",
+      "status": 200,
+      "bytes": 68854,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    },
+    {
+      "resource": "/assets/buyers-xWZ2c4PP.webp",
+      "status": 200,
+      "bytes": 69806,
+      "encoding": null,
+      "cacheControl": "public,max-age=31536000,immutable"
+    }
+  ],
+  "checks": [
+    "robots.txt allows public crawlers and advertises the canonical sitemap; API crawling disallowed",
+    "All five static sitemap URLs are canonical indexable HTTP 200 pages; published article behavior covered by frontend tests",
+    "llms.txt matches source; all linked sections exist; absolute origin matches this audit configuration",
+    "Homepage fragment links resolve to real sections",
+    "All initial HTML local asset URLs return HTTP 200"
+  ],
+  "limitations": [
+    "No live-domain access, Search Console or field Core Web Vitals data."
+  ],
+  "bundleSizes": [
+    {
+      "name": "common-WIqn2hP9.js",
+      "rawBytes": 1209792,
+      "estimatedGzipBytes": 370789
+    },
+    {
+      "name": "index-D1XgnjBL.css",
+      "rawBytes": 428732,
+      "estimatedGzipBytes": 55199
+    },
+    {
+      "name": "index-BO5lyREL.js",
+      "rawBytes": 265009,
+      "estimatedGzipBytes": 83422
+    },
+    {
+      "name": "theme-toggle-DyDhAO8c.js",
+      "rawBytes": 50387,
+      "estimatedGzipBytes": 16239
+    },
+    {
+      "name": "routes-D2XXV603.js",
+      "rawBytes": 13167,
+      "estimatedGzipBytes": 3965
+    },
+    {
+      "name": "ask-hex-CWw-ZUUn.js",
+      "rawBytes": 10498,
+      "estimatedGzipBytes": 3890
+    },
+    {
+      "name": "useQuery-DGfUBVf3.js",
+      "rawBytes": 8750,
+      "estimatedGzipBytes": 3172
+    },
+    {
+      "name": "_id-DXLTpPIk.js",
+      "rawBytes": 8522,
+      "estimatedGzipBytes": 3183
+    },
+    {
+      "name": "ask-hex-Buk61xpA.css",
+      "rawBytes": 6769,
+      "estimatedGzipBytes": 1794
+    },
+    {
+      "name": "contact-ByuhLrKr.js",
+      "rawBytes": 6184,
+      "estimatedGzipBytes": 2196
+    },
+    {
+      "name": "chats-tDw_wi03.js",
+      "rawBytes": 5526,
+      "estimatedGzipBytes": 2261
+    },
+    {
+      "name": "new-BkdEZt4r.js",
+      "rawBytes": 5038,
+      "estimatedGzipBytes": 1926
+    },
+    {
+      "name": "contracts-CrREFyH8.js",
+      "rawBytes": 4990,
+      "estimatedGzipBytes": 1913
+    },
+    {
+      "name": "article-editor-page-Bpn3uLL7.js",
+      "rawBytes": 4419,
+      "estimatedGzipBytes": 1857
+    },
+    {
+      "name": "help-DThCyrUM.js",
+      "rawBytes": 4171,
+      "estimatedGzipBytes": 1511
+    },
+    {
+      "name": "route-CbA5W8qq.js",
+      "rawBytes": 3922,
+      "estimatedGzipBytes": 1688
+    },
+    {
+      "name": "status-Bxm0ZRgL.js",
+      "rawBytes": 3856,
+      "estimatedGzipBytes": 1500
+    },
+    {
+      "name": "settings-QHAkeosE.js",
+      "rawBytes": 3417,
+      "estimatedGzipBytes": 1410
+    },
+    {
+      "name": "tickets-De14tmkY.js",
+      "rawBytes": 3142,
+      "estimatedGzipBytes": 1306
+    },
+    {
+      "name": "status-B-MEZHXh.js",
+      "rawBytes": 3069,
+      "estimatedGzipBytes": 1274
+    },
+    {
+      "name": "knowledge-BkSNqTk5.js",
+      "rawBytes": 3053,
+      "estimatedGzipBytes": 1298
+    },
+    {
+      "name": "product-tour-animation-DUn1h6Hv.js",
+      "rawBytes": 2877,
+      "estimatedGzipBytes": 1247
+    },
+    {
+      "name": "sign-in-DfVGccTx.js",
+      "rawBytes": 2787,
+      "estimatedGzipBytes": 1261
+    },
+    {
+      "name": "useMutation-Bt1Sb2f7.js",
+      "rawBytes": 2222,
+      "estimatedGzipBytes": 906
+    },
+    {
+      "name": "_slug-DNfvhQ7N.js",
+      "rawBytes": 2105,
+      "estimatedGzipBytes": 973
+    },
+    {
+      "name": "team-oE2mVOKy.js",
+      "rawBytes": 1705,
+      "estimatedGzipBytes": 896
+    },
+    {
+      "name": "article-list-page-5xC8L8fe.js",
+      "rawBytes": 1611,
+      "estimatedGzipBytes": 841
+    },
+    {
+      "name": "notifications-BaeqYNIk.js",
+      "rawBytes": 1350,
+      "estimatedGzipBytes": 756
+    },
+    {
+      "name": "internal-BNDsEoBY.js",
+      "rawBytes": 1314,
+      "estimatedGzipBytes": 682
+    },
+    {
+      "name": "preload-helper-DeiOTZKJ.js",
+      "rawBytes": 1193,
+      "estimatedGzipBytes": 681
+    },
+    {
+      "name": "account-mxnJvgSc.js",
+      "rawBytes": 1158,
+      "estimatedGzipBytes": 607
+    },
+    {
+      "name": "reports-DlP5DmjI.js",
+      "rawBytes": 1124,
+      "estimatedGzipBytes": 614
+    },
+    {
+      "name": "content-CSliGDoM.js",
+      "rawBytes": 1092,
+      "estimatedGzipBytes": 559
+    },
+    {
+      "name": "audit-CeWxTbOR.js",
+      "rawBytes": 1066,
+      "estimatedGzipBytes": 613
+    },
+    {
+      "name": "route-Dyvctoti.css",
+      "rawBytes": 1038,
+      "estimatedGzipBytes": 428
+    },
+    {
+      "name": "faq-list-DLclISgR.js",
+      "rawBytes": 814,
+      "estimatedGzipBytes": 443
+    },
+    {
+      "name": "useParams-DUvePdC0.js",
+      "rawBytes": 803,
+      "estimatedGzipBytes": 451
+    },
+    {
+      "name": "home-faq-Ck9uNLuu.js",
+      "rawBytes": 782,
+      "estimatedGzipBytes": 451
+    },
+    {
+      "name": "IconPlus-DplxOf2-.js",
+      "rawBytes": 552,
+      "estimatedGzipBytes": 272
+    },
+    {
+      "name": "useLocation-CnVQwhkd.js",
+      "rawBytes": 326,
+      "estimatedGzipBytes": 237
+    },
+    {
+      "name": "matchContext-DihFq8K9.js",
+      "rawBytes": 139,
+      "estimatedGzipBytes": 125
+    },
+    {
+      "name": "new-DfqPw0Ba.js",
+      "rawBytes": 85,
+      "estimatedGzipBytes": 97
+    },
+    {
+      "name": "_id-C7b5OjsI.js",
+      "rawBytes": 85,
+      "estimatedGzipBytes": 97
+    },
+    {
+      "name": "knowledge-oBmuN_Cj.js",
+      "rawBytes": 83,
+      "estimatedGzipBytes": 95
+    }
+  ],
+  "banner": {
+    "originalBytes": 1568766,
+    "optimizedBytes": 144248,
+    "savedPercent": 90.8
+  }
+}

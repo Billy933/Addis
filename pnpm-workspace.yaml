@@ -1,0 +1,6 @@
+packages:
+  - apps/back-end/*
+  - apps/front-end/*
+  - packages/*
+overrides:
+  deepmerge-ts: 8.0.1

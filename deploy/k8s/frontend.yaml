@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hex-support-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: hex-support-web }
+  template:
+    metadata:
+      labels: { app: hex-support-web }
+    spec:
+      imagePullSecrets: [{ name: image-secret }]
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }
+      containers:
+        - name: web
+          image: swr.et-global-1.ethiotelecom.et/erprelatedproduct/hex-support-web:dev
+          imagePullPolicy: Always
+          ports: [{ containerPort: 4175 }]
+          env:
+            - { name: NODE_ENV, value: production }
+            - { name: PORT, value: '4175' }
+            - { name: API_PROXY_TARGET, value: 'http://hex-support:80' }
+            # Set the public HTTPS origin before enabling search indexing.
+            - { name: SITE_URL, value: '' }
+            - { name: SEO_INDEXING_ENABLED, value: 'true' }
+            - { name: STORAGE_ORIGIN, value: '' }
+          readinessProbe:
+            httpGet: { path: /health/live, port: 4175 }
+          livenessProbe:
+            httpGet: { path: /health/live, port: 4175 }
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits: { cpu: '1', memory: 192Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hex-support-web
+spec:
+  selector: { app: hex-support-web }
+  ports: [{ port: 80, targetPort: 4175 }]

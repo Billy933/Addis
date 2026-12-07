@@ -1,0 +1,23 @@
+<svg width="96" height="32" viewBox="0 0 96 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>HEX</title>
+  <path
+    d="M14 2.5 24.5 8.5v12L14 26.5 3.5 20.5v-12L14 2.5Z"
+    fill="#3222C6"
+  />
+  <path
+    d="M14 8.25 19.25 11.3v6.4L14 20.75 8.75 17.7v-6.4L14 8.25Z"
+    fill="#D71A62"
+  />
+  <path
+    d="M32 7h3.6v6.6h7.3V7H46.5v18h-3.6v-7.8h-7.3V25H32V7Z"
+    fill="#3222C6"
+  />
+  <path
+    d="M50.5 7H64v3.5h-9.9v2.8H62.5v3.4h-8.4V21.5H64.5V25H50.5V7Z"
+    fill="#3222C6"
+  />
+  <path
+    d="M68 7h4.1l4.6 7 4.6-7H85.4l-6.7 9.5 6.9 9.5h-4.3l-4.7-6.9-4.7 6.9h-4.2l6.9-9.5L68 7Z"
+    fill="#D71A62"
+  />
+</svg>
